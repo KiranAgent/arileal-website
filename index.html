@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ari Leal — Integrative Life &amp; Spiritual Coaching</title>
+<title>Ari Leal — Integrative Coaching</title>
 <meta name="description" content="Integrative coaching with Ari Leal for people in transition — life direction, psychedelic preparation and integration, and relationships. Clinically trained. Coaching, not therapy. Sessions by video. Free 15-minute first call.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -12,19 +12,19 @@
 <meta name="theme-color" content="#F3F1EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ari Leal">
-<meta property="og:title" content="Ari Leal — Integrative Life & Spiritual Coaching">
+<meta property="og:title" content="Ari Leal — Integrative Coaching">
 <meta property="og:description" content="Integrative coaching with Ari Leal for people in transition — life direction, psychedelic preparation and integration, and relationships. Clinically trained. Coaching, not therapy. Sessions by video. Free 15-minute first call.">
 <meta property="og:image" content="https://www.arileal.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.arileal.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ari Leal — Integrative Life & Spiritual Coaching">
+<meta name="twitter:title" content="Ari Leal — Integrative Coaching">
 <meta name="twitter:description" content="Integrative coaching with Ari Leal for people in transition — life direction, psychedelic preparation and integration, and relationships. Clinically trained. Coaching, not therapy. Sessions by video. Free 15-minute first call.">
 <meta name="twitter:image" content="https://www.arileal.com/assets/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 
 <link rel="canonical" href="https://www.arileal.com/">
 <script type="application/ld+json">
@@ -120,7 +120,8 @@
   --ember:#D4784A;--ember-deep:#A8512A;--ember-ink:#8F4524;
   --dim:#6E6A62;--gold-hi:#EAC57E;--night-hi:#121A2C;
 
-  --display:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Italiana',Georgia,serif;
   --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --r:24px;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -380,6 +381,18 @@ html.m.go .hero .up{opacity:1;transform:none;transition:opacity .9s ease .6s,tra
 html.m.go .hero .up.d2{transition-delay:.72s}
 html.m .journey .frames{opacity:0}
 html.m.go .journey .frames{opacity:1;transition:opacity 1.6s ease .1s}
+/* ============ HEADLINES IN ITALIANA (Brand Guide, Typography) ============
+   Italiana has one weight. No bold is faked: a stressed word in a headline
+   takes gold-deep instead on light grounds, and stays ink on night. Never under 24px. */
+h1,h2,h3,.menu a{font-family:var(--serif);font-weight:400!important;font-synthesis:none}
+h1,h2,h3{letter-spacing:.01em!important;line-height:1.08!important}
+.menu a{letter-spacing:.01em}
+h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
+.panel-night h2 b,.work h2 b{color:inherit}   /* on night the button already carries the gold: one accent per view */
+.hero h1{font-size:clamp(2.75rem,4.6vw,4.5rem)}
+.hero h1 .ln{padding-bottom:.14em;margin-bottom:-.08em;font-weight:400!important}
+.unfold h2{letter-spacing:.12em!important;line-height:1!important}
+
 @media (prefers-reduced-motion:reduce){
   .veil{display:none}
   html.m .rise,html.m .stagger > *,html.m .hero .up{transform:none!important;transition:opacity .4s ease!important}
@@ -665,7 +678,7 @@ html.m.go .journey .frames{opacity:1;transition:opacity 1.6s ease .1s}
   <section class="inset begin" id="begin">
     <div class="panel-night">
       <div class="inner stagger">
-        <img class="emblem" src="assets/emblem.png" alt="" aria-hidden="true" loading="lazy">
+        <img class="emblem" src="assets/feather-gold.svg" width="92" height="92" alt="" aria-hidden="true" loading="lazy">
         <h2>Start with a <b>free 15&#8209;minute call.</b></h2>
         <p class="lede">A short conversation to work out what you need and whether this is the right fit. No pressure and no pitch — if it isn't a fit, Ari will say so and point you somewhere better.</p>
         <div class="actions">
@@ -702,7 +715,9 @@ html.m.go .journey .frames{opacity:1;transition:opacity 1.6s ease .1s}
   /* ---------- preloader ---------- */
   var veil = document.getElementById('veil');
   function ignite(){ root.classList.add('go'); }
-  if(reduce){ veil.classList.add('off'); ignite(); }
+  /* the signature plays once per visit; coming back to the homepage in the same visit skips it */
+  var veiled = false; try{ veiled = sessionStorage.getItem('al-veil') === '1'; sessionStorage.setItem('al-veil', '1'); }catch(e){}
+  if(reduce || veiled){ veil.style.transition = 'none'; veil.classList.add('off'); ignite(); }
   else{ setTimeout(function(){ veil.classList.add('off'); setTimeout(ignite, 300); }, 950); }
 
   /* ---------- menu ---------- */
@@ -868,25 +883,37 @@ html.m.go .journey .frames{opacity:1;transition:opacity 1.6s ease .1s}
     var canvas = document.getElementById('frames'), glow = document.getElementById('glow'), shadow = document.getElementById('shadow');
     var ctx = canvas.getContext('2d');
     var COUNT = 160, BOUND = [0, 44, 79, 109, 159];
+    /* Phones, data-saver and slow connections get the light set: every third frame
+       at 512px (assets/seq-m, about 0.8 MB) instead of all 160 at 768px (3.4 MB).
+       It also holds a sixth of the memory once decoded. Desktop is unchanged. */
+    var conn = navigator.connection || {};
+    var lite = small || !!conn.saveData || /2g|3g/.test(conn.effectiveType || '') || (navigator.deviceMemory > 0 && navigator.deviceMemory <= 4);
+    var DIR = lite ? 'assets/seq-m/' : 'assets/seq/';
+    var HAVE = [];
+    for(var n = 0; n < COUNT; n++){ if(!lite || n % 3 === 0 || BOUND.indexOf(n) > -1) HAVE.push(n); }
+    var below = new Array(COUNT);   /* for each frame number, the loaded-set frame at or just below it */
+    for(var n2 = 0, h = 0; n2 < COUNT; n2++){ while(h + 1 < HAVE.length && HAVE[h + 1] <= n2) h++; below[n2] = h; }
     function fIndex(m){
       var k = Math.min(3, Math.max(0, Math.floor(m)));
       var f = Math.min(1, Math.max(0, m - k));
       return BOUND[k] + f * (BOUND[k + 1] - BOUND[k]);
     }
     var frames = new Array(COUNT), bmp = new Array(COUNT), dirty = true;
-    function src(i){ return 'assets/seq/f-' + String(i).padStart(3, '0') + '.avif'; }
+    function src(i){ return DIR + 'f-' + String(i).padStart(3, '0') + '.avif'; }
     function pic(i){ return bmp[i] || (frames[i] && frames[i].ok ? frames[i] : null); }
     function nearest(i){ for(var d = 0; d < COUNT; d++){ if(i - d >= 0 && pic(i - d)) return pic(i - d); if(i + d < COUNT && pic(i + d)) return pic(i + d); } return null; }
     /* anchors and every 8th frame first, so the whole scroll has coverage early */
     var queue = [], seen = {};
     BOUND.forEach(function(i){ seen[i] = 1; queue.push(i); });
-    [8, 4, 2, 1].forEach(function(step){ for(var i = 0; i < COUNT; i += step){ if(!seen[i]){ seen[i] = 1; queue.push(i); } } });
+    [8, 4, 2, 1].forEach(function(step){ for(var i = 0; i < COUNT; i += step){ if(!seen[i] && (!lite || HAVE.indexOf(i) > -1)){ seen[i] = 1; queue.push(i); } } });
+    /* on the light set only the first frame loads at once; the rest wait for the page itself */
+    var flowing = !lite;
     function pump(){
       if(!queue.length) return;
       var i = queue.shift(), img = new Image();
       img.decoding = 'async';
       img.onload = function(){
-        var done = function(bm){ if(bm){ bmp[i] = bm; } img.ok = true; dirty = true; pump(); };
+        var done = function(bm){ if(bm){ bmp[i] = bm; frames[i] = { ok:true }; } else { img.ok = true; } dirty = true; if(flowing) pump(); };
         if(window.createImageBitmap){ createImageBitmap(img).then(done, function(){ done(null); }); }
         else if(img.decode){ img.decode().then(function(){ done(null); }, function(){ done(null); }); }
         else done(null);
@@ -894,10 +921,16 @@ html.m.go .journey .frames{opacity:1;transition:opacity 1.6s ease .1s}
       img.onerror = function(){ pump(); };
       img.src = src(i); frames[i] = img;
     }
-    pump(); setTimeout(function(){ for(var k = 0; k < 5; k++) pump(); }, 120);
+    pump();
+    if(!lite){ setTimeout(function(){ for(var k = 0; k < 5; k++) pump(); }, 120); }
+    else{
+      var flow = function(){ flowing = true; pump(); pump(); };
+      if(document.readyState === 'complete') setTimeout(flow, 150);
+      else window.addEventListener('load', function(){ setTimeout(flow, 150); }, { once:true });
+    }
 
     var dpr = Math.min(window.devicePixelRatio || 1, 2), size = 0, lastFi = -1;
-    function resize(){ var css = canvas.getBoundingClientRect().width || 600; size = Math.min(960, Math.round(css * dpr)); canvas.width = size; canvas.height = size; dirty = true; }
+    function resize(){ var css = canvas.getBoundingClientRect().width || 600; size = Math.min(lite ? 720 : 960, Math.round(css * dpr)); canvas.width = size; canvas.height = size; dirty = true; }
     resize(); window.addEventListener('resize', resize, { passive:true });
 
     var t0 = performance.now(), sx = 0, sy = 0, live = true, raf = 0;
@@ -917,7 +950,8 @@ html.m.go .journey .frames{opacity:1;transition:opacity 1.6s ease .1s}
       var fi = Math.max(0, Math.min(COUNT - 1, fIndex(morph)));
       if(fi !== lastFi){ lastFi = fi; dirty = true; }
       if(dirty){
-        var i0 = Math.floor(fi), i1 = Math.min(COUNT - 1, i0 + 1), a = fi - i0;
+        var hb = below[Math.floor(fi)], i0 = HAVE[hb], i1 = HAVE[Math.min(HAVE.length - 1, hb + 1)];
+        var a = i1 > i0 ? (fi - i0) / (i1 - i0) : 0;
         var f0 = pic(i0) || nearest(i0);
         var f1 = pic(i1);
         ctx.clearRect(0, 0, size, size);

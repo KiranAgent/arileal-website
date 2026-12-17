@@ -3,7 +3,8 @@
    "The Lit Studio": the system extracted from the homepage.
    Light-first. Paper and shore lead, night is the inset panel
    or the full-bleed band, gold is light, ember is spent once.
-   Type: Schibsted Grotesk (display, buttons) + Instrument Sans.
+   Type: Italiana (headlines, 24px and up) + Instrument Sans (everything read
+   at length, buttons, labels). Per the Brand Guide, Dec 2026.
    Radii: 16 images · 24 panels · pill for every action.
    ========================================================= */
 
@@ -18,7 +19,8 @@
   /* spent once */
   --ember:#D4784A; --ember-deep:#A8512A; --ember-ink:#8F4524;
 
-  --display:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Italiana',Georgia,serif;
   --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   /* the old family names, remapped so page-level styles follow the new system */
   --fr:var(--display);
@@ -493,3 +495,16 @@ html.js .panel:not(.is-in) .flag .cover{transform:translateY(20px) rotate(-4deg)
   .menu a{transform:none;transition:color .2s ease}
   .lpanel{transform:none}
 }
+
+/* ============ HEADLINES IN ITALIANA (Brand Guide, Typography) ============
+   Italiana has one weight. No bold is faked: a stressed word in a headline
+   takes gold-deep instead on light grounds; on night it stays ink, since the
+   button there already carries the gold (one accent per view).
+   Italiana is never set under 24px, so h3s and small display lines stay in
+   Instrument Sans through --display. */
+h1,h2,.menu a{font-family:var(--serif);font-weight:400!important;font-synthesis:none}
+h1,h2{letter-spacing:.01em!important;line-height:1.08!important}
+.menu a{letter-spacing:.01em}
+h1 b,h2 b,h1 strong,h2 strong{font-weight:400!important;color:var(--accent)}
+[data-tone="dark"] h1 b,[data-tone="dark"] h2 b,[data-tone="dark"] h1 strong,[data-tone="dark"] h2 strong{color:inherit}   /* on night the button already carries the gold */
+.brandword{letter-spacing:.12em!important;line-height:1!important}
