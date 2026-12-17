@@ -1,0 +1,5 @@
+arileal.com update, 17 Dec 2026: About page (English and Spanish), "in English or Spanish" on the service pages, About links site-wide.
+
+1. On GitHub, open KiranAgent/arileal-website > Add file > Upload files. Drag in every file from this folder EXCEPT the assets folder and this note. Commit to main.
+2. Open the assets folder on GitHub > Add file > Upload files. Drag in assets/ari-portrait.jpg. Commit.
+3. Open assets/ari-portrait-warm.jpg on GitHub > ... > Delete file. Commit.
