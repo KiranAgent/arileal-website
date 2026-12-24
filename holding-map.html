@@ -71,22 +71,17 @@
 .hm-dim h3{font-family:var(--fr);font-weight:500;font-size:20px;color:var(--fg);margin:0}
 .hm-dim .kicker{font-size:15px}
 #art-body .hm-body{font-size:15.5px;line-height:1.7;margin:10px 0 20px;max-width:62ch}
-.hm-scale{display:flex;border:0;padding:0;margin:16px 0 0;max-width:540px}
+.hm-scale{display:flex;flex-wrap:wrap;gap:9px;border:0;padding:0;margin:16px 0 0;min-width:0}
 .hm-scale legend{position:absolute;left:-9999px}
-.hm-opt{flex:1;position:relative}
+.hm-opt{position:relative;cursor:pointer}
 .hm-opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
-.hm-box{display:flex;align-items:center;justify-content:center;height:48px;
-  border:1px solid var(--rule);border-right:0;background:var(--bg);
-  font-family:var(--display);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--dim);
+.hm-box{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;text-align:center;
+  border:1px solid var(--rule);border-radius:999px;background:var(--bg);
+  font-family:var(--ar);font-size:15px;line-height:1.3;color:var(--dim);
   transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.hm-opt:first-of-type .hm-box{border-radius:999px 0 0 999px}
-.hm-opt:last-child .hm-box{border-right:1px solid var(--rule);border-radius:0 999px 999px 0}
 .hm-opt:hover .hm-box{color:var(--fg)}
 .hm-opt input:checked + .hm-box{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .hm-opt input:focus-visible + .hm-box{outline:2px solid var(--focus);outline-offset:3px;position:relative;z-index:3}
-.hm-poles{display:flex;justify-content:space-between;max-width:540px;margin-top:9px;
-  font-family:var(--ar);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.hm-poles span:last-child{text-align:right}
 
 .hm-other{margin-top:30px;border:1px solid var(--fg);border-radius:24px;padding:clamp(26px,3vw,36px) clamp(22px,3vw,40px)}
 .hm-other h3{font-family:var(--fr);font-weight:500;font-size:21px;color:var(--fg);margin-bottom:8px}
@@ -130,6 +125,9 @@
   color:var(--fg);display:block;margin-bottom:5px}
 .hm-pat.hold{border-left-color:var(--fg)}
 .hm-pat.hold .tag{color:var(--fg)}
+.hm-list{list-style:none;margin:0;padding:0}
+#art-body .hm-list li{font-size:16px;line-height:1.6;margin:0 0 8px}
+.hm-list b{color:var(--fg);font-weight:500}
 .hm-moves{margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
 #art-body .hm-moves .intro{font-size:15.5px;margin:6px 0 20px}
 .hm-mi{margin-bottom:26px}
@@ -189,7 +187,7 @@
     <p class="art-crumb rv"><a href="library.html">The Library</a><span>&middot;</span><a href="library.html#assessments">Assessments</a></p>
     <h1 class="rv">The Holding Map</h1>
     <p class="standfirst rv">Not whether it was real. Where it is sitting.</p>
-    <p class="art-meta rv">An instrument &middot; draft v0.1</p>
+    <p class="art-meta rv">An instrument &middot; draft v0.2</p>
     <hr class="art-rule rv">
   </div>
 </section>
@@ -210,9 +208,9 @@
           <div><h3>Why the usual questions fail</h3>
             <p>Hare Krishnas and Druids, given a delusional-ideation inventory, could not be distinguished from psychiatric inpatients on the number of unusual beliefs they held &mdash; or on how certain they were of them. They differed on <b>distress and preoccupation</b>. Lukoff prints two accounts of seeing a UFO, one from a hospitalised patient and one from a healthy control, whose content is nearly identical.</p></div>
           <div><h3>What this does instead</h3>
-            <p>It maps six things about <em>how the experience is being held</em> &mdash; what it costs, how much room it takes, how far it has reached, how alone you are in it, what it is doing on its own, and what it makes you do. Every axis runs the same direction: further out means more pressure. The result is a shape, and the shape becomes useful once you have more than one.</p></div>
+            <p>It maps six things about <em>how the experience is being held</em> &mdash; what it costs, how much room it takes, how far it has reached, how alone you are in it, what it is doing on its own, and what it makes you do. The result is a drawing and a plain summary in your own words: what looks steady, what needs attention, and what to talk about. Both become more useful once you have more than one.</p></div>
           <div><h3>What it will not do</h3>
-            <p>No total and no verdict. The notes beside the shape do change at certain marks (1, 2 and 3 on an axis), which I chose by judgment and nobody has tested. <b>It cannot tell anyone they are well</b> &mdash; two of its eight dimensions can only be answered by someone else, so every reading ends unfinished on purpose. It is a way of looking, not an assessment, and it is not a substitute for care.</p></div>
+            <p>No score, no total and no verdict. The summary sorts the answers you chose into steady, in between and needing attention; where those lines fall is my judgment, and nobody has tested it. <b>It cannot tell anyone they are well</b> &mdash; two of its eight dimensions can only be answered by someone else, so every reading ends unfinished on purpose. It is a way of looking, not an assessment, and it is not a substitute for care.</p></div>
         </div>
       </div>
 
@@ -227,56 +225,50 @@
 
       <div class="hm-sec">
         <span class="eyebrow">Six dimensions</span>
-        <h2>Mark roughly. There are no totals.</h2>
-        <p class="lede">Every axis runs the same direction: further out means more pressure. Mark all six before reading the shape; an axis left blank is not a zero.</p>
+        <h2>Answer roughly. There are no scores.</h2>
+        <p class="lede">Choose the words that come closest. The summary waits for all six, because a question left blank is not a calm answer.</p>
         <div class="hm-dims">
       <div class="hm-dim">
         <div class="hm-dim-top"><span class="hm-ord">01</span><h3>Cost</h3><span class="kicker">What is this costing me?</span></div>
         <p class="hm-body">Not whether it was frightening &mdash; awe and holy dread are not distress. Whether you are suffering, now, in an ongoing way.</p>
         <fieldset class="hm-scale"><legend>Cost: What is this costing me?</legend>
-          <span class="hm-opt"><input type="radio" name="cost" id="cost0" value="0" aria-label="Cost level 0 of 4"><span class="hm-box">0</span></span><span class="hm-opt"><input type="radio" name="cost" id="cost1" value="1" aria-label="Cost level 1 of 4"><span class="hm-box">1</span></span><span class="hm-opt"><input type="radio" name="cost" id="cost2" value="2" aria-label="Cost level 2 of 4"><span class="hm-box">2</span></span><span class="hm-opt"><input type="radio" name="cost" id="cost3" value="3" aria-label="Cost level 3 of 4"><span class="hm-box">3</span></span><span class="hm-opt"><input type="radio" name="cost" id="cost4" value="4" aria-label="Cost level 4 of 4"><span class="hm-box">4</span></span>
+          <label class="hm-opt"><input type="radio" name="cost" id="cost0" value="0"><span class="hm-box">No distress</span></label><label class="hm-opt"><input type="radio" name="cost" id="cost1" value="1"><span class="hm-box">A little</span></label><label class="hm-opt"><input type="radio" name="cost" id="cost2" value="2"><span class="hm-box">Some, now and then</span></label><label class="hm-opt"><input type="radio" name="cost" id="cost3" value="3"><span class="hm-box">Much of the time</span></label><label class="hm-opt"><input type="radio" name="cost" id="cost4" value="4"><span class="hm-box">Constant distress</span></label>
         </fieldset>
-        <div class="hm-poles"><span>no distress</span><span>constant distress</span></div>
       </div>
       <div class="hm-dim">
         <div class="hm-dim-top"><span class="hm-ord">02</span><h3>Room</h3><span class="kicker">How much space does it take?</span></div>
         <p class="hm-body">Hours in the day. What it has displaced. Whether you can put it down and pick it up again, or whether it is always running underneath.</p>
         <fieldset class="hm-scale"><legend>Room: How much space does it take?</legend>
-          <span class="hm-opt"><input type="radio" name="room" id="room0" value="0" aria-label="Room level 0 of 4"><span class="hm-box">0</span></span><span class="hm-opt"><input type="radio" name="room" id="room1" value="1" aria-label="Room level 1 of 4"><span class="hm-box">1</span></span><span class="hm-opt"><input type="radio" name="room" id="room2" value="2" aria-label="Room level 2 of 4"><span class="hm-box">2</span></span><span class="hm-opt"><input type="radio" name="room" id="room3" value="3" aria-label="Room level 3 of 4"><span class="hm-box">3</span></span><span class="hm-opt"><input type="radio" name="room" id="room4" value="4" aria-label="Room level 4 of 4"><span class="hm-box">4</span></span>
+          <label class="hm-opt"><input type="radio" name="room" id="room0" value="0"><span class="hm-box">Easily set down</span></label><label class="hm-opt"><input type="radio" name="room" id="room1" value="1"><span class="hm-box">Takes a little time</span></label><label class="hm-opt"><input type="radio" name="room" id="room2" value="2"><span class="hm-box">Comes back often</span></label><label class="hm-opt"><input type="radio" name="room" id="room3" value="3"><span class="hm-box">Hard to set down</span></label><label class="hm-opt"><input type="radio" name="room" id="room4" value="4"><span class="hm-box">Always running</span></label>
         </fieldset>
-        <div class="hm-poles"><span>easily set down</span><span>always running</span></div>
       </div>
       <div class="hm-dim">
         <div class="hm-dim-top"><span class="hm-ord">03</span><h3>Reach</h3><span class="kicker">How far has it reached into the rest of my life?</span></div>
         <p class="hm-body">Sleep, food, work, obligations, the people who depend on you. If everyday functioning is intact, unusual beliefs carry little weight on their own.</p>
         <fieldset class="hm-scale"><legend>Reach: How far has it reached into the rest of my life?</legend>
-          <span class="hm-opt"><input type="radio" name="reach" id="reach0" value="0" aria-label="Reach level 0 of 4"><span class="hm-box">0</span></span><span class="hm-opt"><input type="radio" name="reach" id="reach1" value="1" aria-label="Reach level 1 of 4"><span class="hm-box">1</span></span><span class="hm-opt"><input type="radio" name="reach" id="reach2" value="2" aria-label="Reach level 2 of 4"><span class="hm-box">2</span></span><span class="hm-opt"><input type="radio" name="reach" id="reach3" value="3" aria-label="Reach level 3 of 4"><span class="hm-box">3</span></span><span class="hm-opt"><input type="radio" name="reach" id="reach4" value="4" aria-label="Reach level 4 of 4"><span class="hm-box">4</span></span>
+          <label class="hm-opt"><input type="radio" name="reach" id="reach0" value="0"><span class="hm-box">Nothing else touched</span></label><label class="hm-opt"><input type="radio" name="reach" id="reach1" value="1"><span class="hm-box">One small thing</span></label><label class="hm-opt"><input type="radio" name="reach" id="reach2" value="2"><span class="hm-box">A few things</span></label><label class="hm-opt"><input type="radio" name="reach" id="reach3" value="3"><span class="hm-box">Most things</span></label><label class="hm-opt"><input type="radio" name="reach" id="reach4" value="4"><span class="hm-box">Everything affected</span></label>
         </fieldset>
-        <div class="hm-poles"><span>nothing else touched</span><span>everything affected</span></div>
       </div>
       <div class="hm-dim">
         <div class="hm-dim-top"><span class="hm-ord">04</span><h3>Company</h3><span class="kicker">How alone am I in this?</span></div>
         <p class="hm-body">Alone, or with one person, or inside a practice, or inside a lineage with elders. Solitude is not a fault. It is a different kind of exposure.</p>
         <fieldset class="hm-scale"><legend>Company: How alone am I in this?</legend>
-          <span class="hm-opt"><input type="radio" name="comp" id="comp0" value="0" aria-label="Company level 0 of 4"><span class="hm-box">0</span></span><span class="hm-opt"><input type="radio" name="comp" id="comp1" value="1" aria-label="Company level 1 of 4"><span class="hm-box">1</span></span><span class="hm-opt"><input type="radio" name="comp" id="comp2" value="2" aria-label="Company level 2 of 4"><span class="hm-box">2</span></span><span class="hm-opt"><input type="radio" name="comp" id="comp3" value="3" aria-label="Company level 3 of 4"><span class="hm-box">3</span></span><span class="hm-opt"><input type="radio" name="comp" id="comp4" value="4" aria-label="Company level 4 of 4"><span class="hm-box">4</span></span>
+          <label class="hm-opt"><input type="radio" name="comp" id="comp0" value="0"><span class="hm-box">Held with others</span></label><label class="hm-opt"><input type="radio" name="comp" id="comp1" value="1"><span class="hm-box">One or two people know</span></label><label class="hm-opt"><input type="radio" name="comp" id="comp2" value="2"><span class="hm-box">Someone knows a little</span></label><label class="hm-opt"><input type="radio" name="comp" id="comp3" value="3"><span class="hm-box">Almost no one knows</span></label><label class="hm-opt"><input type="radio" name="comp" id="comp4" value="4"><span class="hm-box">No one knows</span></label>
         </fieldset>
-        <div class="hm-poles"><span>held with others</span><span>no one knows</span></div>
       </div>
       <div class="hm-dim">
         <div class="hm-dim-top"><span class="hm-ord">05</span><h3>Tempo</h3><span class="kicker">What is the experience itself doing?</span></div>
         <p class="hm-body">Not what it makes you do &mdash; what it is doing on its own. Settling, holding steady, or picking up speed.</p>
         <fieldset class="hm-scale"><legend>Tempo: What is the experience itself doing?</legend>
-          <span class="hm-opt"><input type="radio" name="tempo" id="tempo0" value="0" aria-label="Tempo level 0 of 4"><span class="hm-box">0</span></span><span class="hm-opt"><input type="radio" name="tempo" id="tempo1" value="1" aria-label="Tempo level 1 of 4"><span class="hm-box">1</span></span><span class="hm-opt"><input type="radio" name="tempo" id="tempo2" value="2" aria-label="Tempo level 2 of 4"><span class="hm-box">2</span></span><span class="hm-opt"><input type="radio" name="tempo" id="tempo3" value="3" aria-label="Tempo level 3 of 4"><span class="hm-box">3</span></span><span class="hm-opt"><input type="radio" name="tempo" id="tempo4" value="4" aria-label="Tempo level 4 of 4"><span class="hm-box">4</span></span>
+          <label class="hm-opt"><input type="radio" name="tempo" id="tempo0" value="0"><span class="hm-box">Settling</span></label><label class="hm-opt"><input type="radio" name="tempo" id="tempo1" value="1"><span class="hm-box">Mostly settling</span></label><label class="hm-opt"><input type="radio" name="tempo" id="tempo2" value="2"><span class="hm-box">Holding steady</span></label><label class="hm-opt"><input type="radio" name="tempo" id="tempo3" value="3"><span class="hm-box">Picking up speed</span></label><label class="hm-opt"><input type="radio" name="tempo" id="tempo4" value="4"><span class="hm-box">Accelerating</span></label>
         </fieldset>
-        <div class="hm-poles"><span>settling</span><span>accelerating</span></div>
       </div>
       <div class="hm-dim">
         <div class="hm-dim-top"><span class="hm-ord">06</span><h3>Fruit</h3><span class="kicker">What is it making me do?</span></div>
         <p class="hm-body">Toward people or away from them. Toward obligations or out of them. Whether there is anything to do as a result, or only something to believe.</p>
         <fieldset class="hm-scale"><legend>Fruit: What is it making me do?</legend>
-          <span class="hm-opt"><input type="radio" name="fruit" id="fruit0" value="0" aria-label="Fruit level 0 of 4"><span class="hm-box">0</span></span><span class="hm-opt"><input type="radio" name="fruit" id="fruit1" value="1" aria-label="Fruit level 1 of 4"><span class="hm-box">1</span></span><span class="hm-opt"><input type="radio" name="fruit" id="fruit2" value="2" aria-label="Fruit level 2 of 4"><span class="hm-box">2</span></span><span class="hm-opt"><input type="radio" name="fruit" id="fruit3" value="3" aria-label="Fruit level 3 of 4"><span class="hm-box">3</span></span><span class="hm-opt"><input type="radio" name="fruit" id="fruit4" value="4" aria-label="Fruit level 4 of 4"><span class="hm-box">4</span></span>
+          <label class="hm-opt"><input type="radio" name="fruit" id="fruit0" value="0"><span class="hm-box">Toward people and tasks</span></label><label class="hm-opt"><input type="radio" name="fruit" id="fruit1" value="1"><span class="hm-box">Mostly toward people</span></label><label class="hm-opt"><input type="radio" name="fruit" id="fruit2" value="2"><span class="hm-box">Some of each</span></label><label class="hm-opt"><input type="radio" name="fruit" id="fruit3" value="3"><span class="hm-box">Mostly away</span></label><label class="hm-opt"><input type="radio" name="fruit" id="fruit4" value="4"><span class="hm-box">Away, and nothing to do</span></label>
         </fieldset>
-        <div class="hm-poles"><span>toward people and tasks</span><span>away, and nothing to do</span></div>
       </div>
         </div>
 
@@ -296,7 +288,7 @@
       <div class="hm-sec">
         <span class="eyebrow">The shape</span>
         <h2>A position, and then a direction</h2>
-        <p class="lede">A single reading shows where things sit. Several readings show a direction of travel &mdash; which is what this map exists for, and what a one-off assessment cannot see.</p>
+        <p class="lede">On the drawing, further from the center means more pressure. A single reading shows where things sit. Several readings show a direction of travel &mdash; which is what this map exists for, and what a one-off assessment cannot see.</p>
 
         <div class="hm-map">
           <div>
@@ -316,7 +308,7 @@
             <div class="hm-saved" id="hmSaved"></div>
           </div>
           <div class="hm-read">
-            <h3>What the shape may mean</h3>
+            <h3>In plain words</h3>
             <div id="hmPatterns"></div>
             <div class="hm-moves" id="hmMoves"></div>
             <div class="hm-out">
@@ -454,7 +446,19 @@ var DIMS = [
   { key:'fruit', name:'Fruit', lo:'toward people and tasks', hi:'away, and nothing to do' }
 ];
 var state={}; DIMS.forEach(function(d){state[d.key]=null;});
-var readings=[], HI=3, LO=1;
+var WORDS={"cost": ["No distress", "A little", "Some, now and then", "Much of the time", "Constant distress"], "room": ["Easily set down", "Takes a little time", "Comes back often", "Hard to set down", "Always running"], "reach": ["Nothing else touched", "One small thing", "A few things", "Most things", "Everything affected"], "comp": ["Held with others", "One or two people know", "Someone knows a little", "Almost no one knows", "No one knows"], "tempo": ["Settling", "Mostly settling", "Holding steady", "Picking up speed", "Accelerating"], "fruit": ["Toward people and tasks", "Mostly toward people", "Some of each", "Mostly away", "Away, and nothing to do"]};
+function word(k,v){return WORDS[k][v===undefined?state[k]:v];}
+// Which of the five answers count as steady (up to and including) for each question. The last two always need attention.
+var STEADY={cost:1,room:1,reach:1,comp:1,tempo:2,fruit:1}, HI=3;
+var TALK={
+ cost:'What exactly hurts, and is it the experience or something beside it?',
+ room:'What has this displaced, and what would I like to have back?',
+ reach:'What has slipped (sleep, food, work, someone who depends on me), and what help would protect it?',
+ comp:'Who could I tell, and what am I afraid would happen if I did?',
+ tempo:'What is feeding the speed, and how have I been sleeping?',
+ fruit:'Am I choosing to turn away from people, or does it feel like I have to?'
+};
+var readings=[];
 function left(){return DIMS.filter(function(d){return state[d.key]===null;});}
 
 var RESPONSE={
@@ -507,68 +511,64 @@ function drawPlot(){
   plot.appendChild(g);
 }
 
-function patterns(){
-  var s=state,out=[],un=left();
-  if(un.length) return [{tag:un.length===DIMS.length?'Nothing marked yet':'Not finished',
-    text:un.length===DIMS.length?'The shape appears once all six dimensions are marked.':'Still to mark: '+un.map(function(d){return d.name;}).join(', ')+'. The shape is read only when all six are in, since a blank is not a zero.',
-    move:'Mark roughly. A first guess is usually close enough, and you can change it.'}];
-  var up=raised().length;
-  var heavy=s.cost>=HI&&s.room>=HI, fraying=s.reach>=HI, alone=s.comp>=HI, rising=s.tempo>=HI;
-  if(heavy&&fraying&&alone&&rising) out.push({tag:'Carrying a great deal, unaccompanied',
-    text:'High cost, little room left, the rest of life fraying, no one alongside, and the experience picking up speed. What this is called matters far less than what it needs.',
-    move:'Company and care, today rather than eventually. Not interpretation &mdash; there is nothing to interpret until someone is in it with you.'});
-  if(rising&&alone) out.push({tag:'Tempo rising, company low',
-    text:'The one combination worth treating as a signal on its own, whatever the other four are doing. An experience picking up speed with no one alongside it is the condition under which every other dimension becomes harder to read &mdash; including by the person reading them.',
-    move:'Bring one person in before doing anything else. Then read the map again in a week. Two points make a line; one makes nothing.'});
-  if(s.room>=HI&&s.cost<=LO&&s.reach<=LO&&alone) out.push({tag:'Absorbed, not suffering, alone',hold:true,
-    text:'The most commonly misread shape, and the one this map cannot resolve. Deeply taken up, no distress, everything still working, nobody else in it &mdash; which is what serious contemplative practice looks like from outside, and also what an early episode can look like.',
-    move:'The map does not settle this and should not pretend to. What it can do is point at Company: it is the one dimension here that can be acted on, and acting on it is what would make the difference legible.'});
-  if(s.cost<=LO&&s.room<=LO&&s.reach<=LO&&s.comp<=LO&&s.tempo<=2&&s.fruit<=2) out.push({tag:'Living alongside it',
-    text:'Someone having an experience and also having a life. Almost nothing follows from this shape.',
-    move:'Stay curious. If you want to work with it, that is a different conversation than this one &mdash; and a good one to be having.'});
-  if(s.fruit>=HI&&s.reach<=LO) out.push({tag:'Turning inward while life holds',
-    text:'The experience is drawing away from people and tasks, but the structure around it is intact. That combination is stable in some people and the first move of something else in others.',
-    move:'Watch the direction rather than the position. This is precisely the case a second reading in a month would clarify and a single reading cannot.'});
-  if(rising&&s.room>=HI&&s.cost<=LO) out.push({tag:'Fast, absorbing, and it does not hurt',hold:true,
+// Notes that come before the summary. Each depends on particular answers, never on a total.
+function notes(){
+  var s=state,out=[],hot=function(k){return s[k]>=HI;},easy=function(k){return s[k]<=STEADY[k];};
+  if(hot('tempo')&&hot('room')&&easy('cost')) out.push({hold:true,
     text:'It is picking up speed and taking most of the day, and you feel fine, or better than fine. This can be a very good week. It can also be the beginning of an episode, which often feels wonderful from inside, and this map cannot tell the two apart.',
     move:'Count your hours of sleep over the last three nights, and ask someone who knows you well whether you seem like yourself. If you are sleeping very little and not feeling tired, see a doctor this week, even though nothing hurts.'});
-  if(up>=3&&!(heavy&&fraying&&alone&&rising)) out.push({tag:'A great deal at once',
-    text:'Three or more of the six are far out. No single name fits this combination, and it does not need one: that is a lot for one person to be holding, whatever the experience turns out to be.',
-    move:'Tell someone this week, and let it be someone who can sit with you as well as listen. If sleep, food or work has given way, a doctor or a licensed therapist belongs on that short list.'});
-  if(!out.length&&up) out.push({tag:'Weight on '+raised().map(function(d){return d.name;}).join(' and '),
-    text:'The rest is fairly quiet, so there is no wider pattern to describe. The notes below are about the part that is far out.',
-    move:'Begin there, and take another reading in a week or two.'});
-  if(!out.length) out.push({tag:'Nothing pronounced',
-    text:'No single dimension is doing much and no pattern is asserting itself. That is a description of this moment, not a conclusion about you.',
-    move:'Note the date and come back to it. A quiet reading is only useful as the first of several.'});
+  if(raised().length>=3) out.push({
+    text:'Several things need attention at once. That is a lot for one person to be holding, whatever the experience turns out to be.',
+    move:'Tell someone today or tomorrow, and let it be someone who can sit with you as well as listen. If sleep, food or work has given way, a doctor or a licensed therapist belongs on that short list.'});
+  if(hot('tempo')&&hot('comp')) out.push({
+    text:'The experience is picking up speed and no one is alongside it. That makes everything else harder to read, including for you.',
+    move:'Bring one person in before doing anything else. Then answer these again in a week.'});
+  if(hot('room')&&hot('comp')&&easy('cost')&&easy('reach')) out.push({hold:true,
+    text:'Deeply taken up, no distress, everything still working, nobody else in it. Serious contemplative practice looks like this from outside, and so can an early episode. The map does not settle which, and should not pretend to.',
+    move:'Let one person in. It is the part of this you can act on, and it is what would make the difference legible.'});
   return out;
 }
 function raised(){return DIMS.filter(function(d){return state[d.key]!==null&&state[d.key]>=HI;})
   .sort(function(a,b){return state[b.key]-state[a.key];});}
 
+function groups(){return {
+  steady:DIMS.filter(function(d){return state[d.key]<=STEADY[d.key];}),
+  mid:DIMS.filter(function(d){return state[d.key]>STEADY[d.key]&&state[d.key]<HI;}),
+  high:raised()};}
+function talk(g){return g.high.concat(g.mid).map(function(d){return TALK[d.key];})
+  .concat(['Can you follow me when I describe this?','Does my thinking seem to be holding together?']);}
+
 function render(){
   drawPlot();
-  var box=document.getElementById('hmPatterns'); box.innerHTML='';
-  patterns().forEach(function(p){
-    var el=document.createElement('div');
-    el.className='hm-pat hm-fade'+(p.hold?' hold':'');
-    el.innerHTML='<span class="tag">'+p.tag+'</span><p>'+p.text+'</p>'+
-      '<div class="mv"><b>What might help</b><p>'+p.move+'</p></div>';
-    box.appendChild(el);
-  });
-  var rs=left().length?[]:raised(), mv=document.getElementById('hmMoves');
-  if(!rs.length){mv.innerHTML='';}
-  else{mv.innerHTML='<h3>Where the weight is</h3>'+
-    '<p class="intro">One response per axis carrying pressure, heaviest first. Suggestions, not instructions &mdash; and none of them is a treatment.</p>'+
-    rs.map(function(d){return '<div class="hm-mi hm-fade">'+
-      '<div class="ax"><span>'+d.name+'</span><em>'+state[d.key]+' of 4 &mdash; '+d.hi+'</em></div>'+
-      '<p class="mean">'+RESPONSE[d.key].mean+'</p>'+
-      '<p class="do"><b>Try:</b> '+RESPONSE[d.key].doing+'</p></div>';}).join('');}
+  var box=document.getElementById('hmPatterns'), mv=document.getElementById('hmMoves'), un=left();
+  function row(d){return '<li><b>'+d.name+':</b> '+word(d.key).toLowerCase()+'</li>';}
+  function sec(tag,body){return '<div class="hm-pat hm-fade"><span class="tag">'+tag+'</span>'+body+'</div>';}
+  if(un.length){
+    box.innerHTML=sec(un.length===DIMS.length?'Nothing chosen yet':'Not finished','<p>'+(un.length===DIMS.length?
+      'The summary appears once all six questions are answered.':'Still to answer: '+un.map(function(d){return d.name;}).join(', ')+'.')+
+      ' A first guess is usually close enough, and you can change it.</p>');
+    mv.innerHTML='';
+  }else{
+    var g=groups();
+    box.innerHTML=notes().map(function(p){return '<div class="hm-pat hm-fade'+(p.hold?' hold':'')+'"><span class="tag">Read this first</span><p>'+p.text+'</p>'+
+        '<div class="mv"><b>What might help</b><p>'+p.move+'</p></div></div>';}).join('')+
+      sec('What looks steady',g.steady.length?'<ul class="hm-list">'+g.steady.map(row).join('')+'</ul>':'<p>None of the six, today.</p>')+
+      (g.mid.length?sec('In between','<ul class="hm-list">'+g.mid.map(row).join('')+'</ul>'):'')+
+      (g.high.length?'':sec('What needs attention','<p>None of your answers points to something pressing. That describes today, and it is not a conclusion about you. Note the date and come back to it.</p>'));
+    mv.innerHTML=(g.high.length?'<h3>What needs attention</h3>'+
+      '<p class="intro">Suggestions, not instructions, and none of them is a treatment.</p>'+
+      g.high.map(function(d){return '<div class="hm-mi hm-fade">'+
+        '<div class="ax"><span>'+d.name+'</span><em>'+word(d.key)+'</em></div>'+
+        '<p class="mean">'+RESPONSE[d.key].mean+'</p>'+
+        '<p class="do"><b>Try:</b> '+RESPONSE[d.key].doing+'</p></div>';}).join(''):'')+
+      '<h3>What to talk about</h3><p class="intro">With whoever is closest to this, or with someone you trust.</p>'+
+      '<ul class="hm-list">'+talk(g).map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  }
   var sv=document.getElementById('hmSaved');
   if(!readings.length) sv.innerHTML='';
   else sv.innerHTML='<strong>Readings held this session</strong><ul>'+
     readings.map(function(r,i){return '<li>'+('0'+(i+1)).slice(-2)+' &middot; '+r.stamp+' &middot; '+
-      DIMS.map(function(d){return d.name.slice(0,2).toLowerCase()+' '+r.vals[d.key];}).join('  ')+'</li>';}).join('')+'</ul>';
+      DIMS.map(function(d){return d.name+': '+word(d.key,r.vals[d.key]).toLowerCase();}).join('; ')+'</li>';}).join('')+'</ul>';
   var part=left().length>0;
   document.getElementById('hmSave').disabled=part; document.getElementById('hmCopy').disabled=part;
   document.getElementById('hmReset').disabled=!readings.length;
@@ -586,14 +586,12 @@ document.getElementById('hmReset').addEventListener('click',function(){readings.
 document.getElementById('hmCopy').addEventListener('click',function(e){
   function strip(h){var t=document.createElement('div'); t.innerHTML=h; return t.textContent;}
   var lines=['THE HOLDING MAP \u2014 '+new Date().toLocaleDateString(),''];
-  DIMS.forEach(function(d){lines.push((d.name+'         ').slice(0,10)+state[d.key]+'/4   '+d.lo+' \u2192 '+d.hi);});
-  lines.push('','What the shape may mean:');
-  patterns().forEach(function(p){lines.push('\u2022 '+p.tag,'  '+strip(p.text),'  What might help: '+strip(p.move),'');});
-  lines.push('Where the weight is:');
-  var rs=raised();
-  if(!rs.length) lines.push('(no axis carrying pressure at this reading)');
-  else rs.forEach(function(d){lines.push('\u2022 '+d.name+' ('+state[d.key]+'/4) \u2014 '+strip(RESPONSE[d.key].mean),
-    '  Try: '+strip(RESPONSE[d.key].doing),'');});
+  var g=groups();
+  function put(title,ds){if(!ds.length)return; lines.push(title); ds.forEach(function(d){lines.push('\u2022 '+d.name+': '+word(d.key).toLowerCase());}); lines.push('');}
+  notes().forEach(function(p){lines.push('Read this first: '+strip(p.text),'What might help: '+strip(p.move),'');});
+  put('What looks steady',g.steady); put('In between',g.mid); put('What needs attention',g.high);
+  g.high.forEach(function(d){lines.push(d.name+'. '+strip(RESPONSE[d.key].mean),'Try: '+strip(RESPONSE[d.key].doing),'');});
+  lines.push('What to talk about'); talk(g).forEach(function(t){lines.push('\u2022 '+t);}); lines.push('');
   lines.push('Outstanding: legibility and coherence, which cannot be answered from inside.','',
     'Not an assessment. Not a diagnosis. Cannot indicate that anyone is well.');
   var btn=e.target;
