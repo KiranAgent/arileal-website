@@ -76,7 +76,7 @@
    "alternateName": "Ari A. Leal",
    "jobTitle": "Integrative Coach",
    "url": "https://www.arileal.com/",
-   "image": "https://www.arileal.com/assets/ari-portrait-duotone.jpg",
+   "image": "https://www.arileal.com/assets/ari-portrait.jpg",
    "worksFor": {
     "@id": "https://www.arileal.com/#business"
    },
@@ -100,9 +100,10 @@
 <style>
 /* =====================================================================
    ARI LEAL. Built on the mdx.so model: a lit studio where a frosted form
-   changes as you scroll, then light sections carried by warm glows,
-   one dark rounded panel, the three ways in orbiting a soft ball, the
-   work on night.
+   changes as you scroll, then Ari himself on the one dark rounded panel,
+   the credo's second line held still inside a great disc, the work on
+   night. (Dec 2026: the circling three ways were retired; The Work lists
+   them.)
    Palette is the site's own: shore and paper for light, night for dark,
    gold as the glow (on night) and gold-deep as the accent (on shore),
    ember spent once on UNFOLD.
@@ -143,7 +144,7 @@ html{scrollbar-color:var(--shore-line) transparent}
 /* ============ preloader ============ */
 .veil{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:clip-path .8s var(--io);clip-path:inset(0 0 0 0)}
 .veil.off{clip-path:inset(0 0 100% 0);pointer-events:none}
-.veil img{width:min(260px,60vw);opacity:0;animation:sigin 1.1s var(--ease) .15s forwards}
+.veil img{width:min(260px,60vw);height:auto;opacity:0;animation:sigin 1.1s var(--ease) .15s forwards}
 @keyframes sigin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ============ nav, mdx-style: mark | … | Begin ↗ | lines ============ */
@@ -220,16 +221,18 @@ body.menu-open .menu li:nth-child(1) a{transition-delay:.18s}body.menu-open .men
 .ticks i{display:block;width:1.5px;height:16px;background:var(--ink-deep);opacity:.9;transition:height .5s var(--out),transform .5s var(--out)}
 .ticks i.on{height:26px;transform:translateY(-6px)}
 
-/* ============ FEELING: two statements carried by glows ============ */
-.feel{position:relative;height:320vh;z-index:2;background:var(--paper)}
-.feel .pin{background:var(--paper)}
+/* ============ THE PROMISE: one still screen, two glows inside a great disc ============ */
+.promise{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--paper);padding:clamp(90px,13vh,150px) 24px;text-align:center}
 .disc{position:absolute;left:50%;top:50%;width:min(112vmin,1150px);height:min(112vmin,1150px);border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(255,255,255,.75) 68%,rgba(255,255,255,0) 71%);box-shadow:0 0 90px 10px rgba(255,255,255,.9),inset 0 0 70px rgba(214,210,199,.55);will-change:transform}
 .blob{position:absolute;left:50%;top:50%;width:46vmin;height:62vmin;margin:-31vmin 0 0 -23vmin;border-radius:50%;background:radial-gradient(ellipse,rgba(var(--gold-rgb),.95) 0%,rgba(var(--gold-rgb),.55) 34%,rgba(var(--gold-rgb),0) 70%);filter:blur(36px);will-change:transform,opacity}
-.stmt{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:0 24px;will-change:opacity,transform}
-.stmt > div{display:flex;flex-direction:column;align-items:center}
-.stmt h2{font-size:clamp(2.5rem,5.8vw,5.6rem);font-weight:400;letter-spacing:-.04em;line-height:1;max-width:16ch}
-.stmt .btn{margin-top:clamp(28px,4vh,40px)}
-.feel .ticks{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.promise .disc{transform:translate(-50%,-50%) scale(.96)}
+.promise .blob.a{transform:translate(-13vmin,-11vmin) rotate(35deg)}
+.promise .blob.b{transform:translate(14vmin,13vmin) rotate(35deg) scale(.78);opacity:.85}
+.promise-in{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;max-width:980px}
+.promise h2{font-size:clamp(2.5rem,5.8vw,5.6rem);max-width:16ch}
+.promise p{margin:clamp(22px,3vh,32px) 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:var(--ink-deep);max-width:34ch}
+.promise p .dim{color:var(--muted-deep)}
+.promise .btn{margin-top:clamp(26px,4vh,38px)}
 
 /* ============ ARI: the one dark rounded panel ============ */
 .inset{position:relative;z-index:2;padding:clamp(24px,4vw,60px) clamp(16px,2.6vw,40px)}
@@ -241,7 +244,7 @@ body.menu-open .menu li:nth-child(1) a{transition-delay:.18s}body.menu-open .men
 .portrait{margin:0;text-align:center}
 .more-ari{margin-top:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .more-ari a{color:var(--accent);text-decoration:none;margin-right:22px}
-.portrait img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;object-position:center 34%;margin:0 auto;border-radius:16px}
+.portrait img{width:100%;max-width:400px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;margin:0 auto;border-radius:16px}
 .portrait figcaption{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:14px}
 .ari h2{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:22px;font-weight:500}
 .ari .lede{color:var(--muted);font-size:clamp(15px,1.25vw,17px);max-width:54ch}
@@ -250,38 +253,6 @@ body.menu-open .menu li:nth-child(1) a{transition-delay:.18s}body.menu-open .men
 .giveback .tag{margin-bottom:10px}
 .giveback p:not(.tag){color:var(--muted);font-size:15px;line-height:1.65;max-width:52ch}
 .giveback a{color:var(--gold);border-bottom:1px solid rgba(var(--gold-rgb),.4);text-decoration:none}
-
-/* ============ THE THREE WAYS: a soft ball and its pills ============ */
-.orbit{position:relative;height:260vh;z-index:2;background:var(--paper)}
-.orbit .pin{display:grid;place-items:center;background:var(--paper)}
-.orbit .pin::before{content:'';position:absolute;left:-8%;top:20%;width:30%;height:70%;background:radial-gradient(ellipse,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),0) 65%);filter:blur(40px)}
-.orbit .pin::after{content:'';position:absolute;right:-8%;top:30%;width:28%;height:70%;background:radial-gradient(ellipse,rgba(var(--gold-rgb),.18),rgba(var(--gold-rgb),0) 65%);filter:blur(40px)}
-.orbit .head{pointer-events:none;position:absolute;top:clamp(90px,14vh,140px);left:0;right:0;z-index:3;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start;padding:0 clamp(20px,2.6vw,36px);will-change:opacity,transform}
-.orbit .head h2{font-size:clamp(2.2rem,3.6vw,3.4rem);font-weight:400;letter-spacing:-.04em}
-.orbit .head p{justify-self:end;max-width:320px;font-family:var(--display);font-weight:500;font-size:15px;line-height:1.3;margin:6px 0 0}
-.ballwrap{pointer-events:none;position:relative;width:min(50vmin,460px);height:min(50vmin,460px);z-index:2;isolation:isolate;will-change:transform,opacity}
-.ballwrap img{width:100%;height:100%;object-fit:contain;animation:turn 60s linear infinite;animation-play-state:paused}
-.orbit.on .ballwrap img{animation-play-state:running}
-.ballwrap::after{content:'';position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(var(--gold-rgb),.8) 0%,rgba(var(--gold-rgb),.4) 40%,rgba(var(--gold-rgb),0) 72%);mix-blend-mode:overlay;pointer-events:none}
-@keyframes turn{to{transform:rotate(360deg)}}
-.pills{position:absolute;inset:0;pointer-events:none}
-.rings{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
-.rings ellipse{fill:none;stroke:rgba(169,135,74,.42);stroke-width:1}
-.electron{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:auto;background:var(--night);display:grid;place-items:center;
-  box-shadow:0 0 0 1px rgba(var(--gold-rgb),.6),0 0 26px 2px rgba(var(--gold-rgb),.38),0 14px 30px -10px rgba(7,11,20,.5);will-change:transform;z-index:3}
-.electron img{width:64%;height:64%;object-fit:contain;mix-blend-mode:screen;transition:scale .3s var(--out)}
-.electron span{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 4px;white-space:nowrap;font-family:var(--display);font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--ink-deep);
-  background:rgba(255,255,255,.9);border:1px solid rgba(var(--gold-rgb),.6);border-radius:999px;padding:6px 12px;opacity:0;pointer-events:none;transition:opacity .25s ease,translate .3s var(--out)}
-.electron:focus-visible span{opacity:1;translate:-50% 0}
-.electron:active img{scale:.92}
-.pill{position:absolute;left:50%;top:50%;pointer-events:auto;text-decoration:none;color:var(--ink-deep);font-family:var(--display);font-size:clamp(15px,1.3vw,19px);font-weight:500;display:inline-flex;align-items:center;gap:10px;padding:9px 22px 9px 10px;min-height:44px;border:1.5px solid rgba(var(--gold-rgb),.7);border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 34px -12px rgba(var(--gold-rgb),.5);will-change:transform;transition:background .25s ease,border-color .25s ease,scale .3s var(--out)}
-.pill:active{scale:.97}
-.pill img{width:26px;height:26px;border-radius:50%;background:var(--night);padding:3px}
-.orbit .over > div{display:flex;flex-direction:column;align-items:center}
-.orbit .over .btn{margin-top:clamp(24px,4vh,36px);pointer-events:none}
-.orbit .over.live .btn{pointer-events:auto}
-.orbit .over{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:0 24px;pointer-events:none;opacity:0;will-change:opacity,transform}
-.orbit .over h2{font-size:clamp(2.4rem,5.2vw,5rem);font-weight:400;letter-spacing:-.04em;max-width:14ch}
 
 /* ============ THE WORK, on night ============ */
 .work{position:relative;z-index:2;background:var(--night);color:var(--ink);padding-block:clamp(84px,11vw,150px)}
@@ -400,7 +371,6 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
   html.m .hero .credo .ln > span{transform:none!important}
   html.m .ari .portrait img{clip-path:none;transform:none}
   html.m .unfold .cover.rise{transform:rotate(-1.4deg)!important}
-  .ballwrap img{animation:none}
   .btn:active,.chip:active,.pill:active{scale:none}
   .row > div,.row > .body,.row img,.row .go i,.enter span,.talk i,.cover{transition:none}
   .menu{clip-path:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
@@ -409,13 +379,12 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
 }
 
 @media (max-width:900px){
-  .frames{top:40%;--seq:min(66vh,98vw)}
-  .glow{top:40%}
-  .shadow{top:70%}
-  .hero{grid-template-columns:1fr;padding-bottom:clamp(58px,9vh,80px)}
-  .hero-r{display:none}
-  .orbit .head{grid-template-columns:1fr}
-  .orbit .head p{display:none}
+  .frames{top:37%;--seq:min(66vh,98vw)}
+  .glow{top:37%}
+  .shadow{top:67%}
+  .hero{grid-template-columns:1fr;align-content:end;row-gap:14px;padding-bottom:clamp(58px,9vh,80px)}
+  .hero-r{justify-self:start;max-width:36ch;margin:0;padding-bottom:0;font-size:13.5px}   /* the one hard fact stays on phones */
+  .hero-r .chips{display:none}
   .ari{grid-template-columns:1fr}
   .row{grid-template-columns:64px minmax(0,1fr);gap:8px 18px}
   .row img{width:64px;height:64px;grid-row:span 3}
@@ -430,6 +399,12 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
 @media (max-width:900px){
   .foot a{padding-block:11px}
 }
+@media (max-width:900px) and (max-height:720px){
+  /* short phones: a smaller form, higher up, so the words keep their own ground */
+  .frames{top:33%;--seq:min(50vh,86vw)}
+  .glow{top:33%}
+  .shadow{top:58%}
+}
 @media (max-width:560px){
   .sig{width:150px;height:23px}.sig img{height:23px}
   .talk{font-size:13px}
@@ -438,13 +413,13 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
 </style>
 </head>
 <body>
-<div class="veil" id="veil" aria-hidden="true"><img src="assets/signature-ink.png" alt=""></div>
+<div class="veil" id="veil" aria-hidden="true"><img src="assets/signature-ink.png" width="480" height="74" alt=""></div>
 
 <nav class="top" aria-label="Primary">
   <div class="nav-l">
     <a class="sig" href="#top" aria-label="Ari Leal, home">
-      <img class="sig-ink" src="assets/signature-ink.png" alt="Ari Leal">
-      <img class="sig-light" src="assets/signature.png" alt="" aria-hidden="true">
+      <img class="sig-ink" src="assets/signature-ink.png" width="480" height="74" alt="Ari Leal">
+      <img class="sig-light" src="assets/signature.png" width="480" height="74" alt="" aria-hidden="true">
     </a>
   </div>
   <div class="nav-r">
@@ -492,7 +467,7 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
           </div>
         </div>
         <div class="hero-r up d2">
-          <p>Sessions are 60 to 90 minutes, <span class="dim">by video.</span></p>
+          <p>Sessions are 60 to 90 minutes, <span class="dim">by video, in English or Spanish.</span></p>
           <div class="chips">
             <a class="chip" href="https://www.arileal.com/coaching.html">Coaching</a>
             <a class="chip" href="https://www.arileal.com/integration.html">Integration</a>
@@ -506,40 +481,19 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
     </div>
   </section>
 
-  <!-- ===== FEELING: the credo's second line, then the line it draws ===== -->
-  <section class="feel" aria-label="What is released in one level resonates throughout">
-    <div class="pin">
-      <div class="disc" id="disc"></div>
-      <div class="blob" id="blobA"></div>
-      <div class="blob" id="blobB"></div>
-      <div class="stmt" id="stmt1">
-        <div>
-          <h2>What is <b>released</b> in one level, resonates throughout</h2>
-          <a class="btn btn-night mag" href="#ari">About Ari <i>&#8599;</i></a>
-        </div>
-      </div>
-      <div class="stmt" id="stmt2" style="opacity:0">
-        <div>
-          <h2>Clinically trained. <b>Coaching,</b> not therapy</h2>
-        </div>
-      </div>
-      <div class="ticks" id="fticks" aria-hidden="true"><i class="on"></i><i></i></div>
-    </div>
-  </section>
-
   <!-- ===== ARI: the one dark panel ===== -->
   <section class="inset" id="ari">
     <div class="panel-night">
       <div class="ari rise">
         <figure class="portrait">
-          <img src="assets/ari-portrait-duotone.jpg" alt="Portrait of Ari Leal" loading="lazy">
+          <img src="assets/ari-portrait.jpg" width="806" height="1008" alt="Portrait of Ari Leal" loading="lazy">
           <figcaption>Sessions one-to-one, by video</figcaption>
         </figure>
         <div>
           <h2>Ari Leal</h2>
-          <p class="lede">A coach working with people in transition — in their direction, their relationships, and their experience of meaning. He is clinically trained, which shapes how he listens and where he draws the line: this is coaching, not treatment, and when something is better served by therapy he says so directly.</p>
+          <p class="lede">A coach working with people in transition — in their direction, their relationships, and their experience of meaning. He is clinically trained, which shapes how he listens and where he draws the line: when something is better served by therapy, he says so directly.</p>
           <p class="lede">His clients are typically people functioning well and facing a question bigger than a technique — a career that no longer fits, a relationship at a crossroads, a ceremony that opened something. Or a life that looks right on paper — the job, the home, the routine all in place — while the body keeps saying something is off: a tiredness that sleep doesn't fix, a knot that comes back every Sunday night.</p>
-          <p class="meta"><span>Clinically trained</span><span>Coaching, not therapy</span><span>English or Spanish</span><span>60–90 minutes</span></p>
+          <p class="meta"><span>Clinically trained</span><span>English or Spanish</span><span>60–90 minutes</span></p>
           <p class="more-ari"><a href="about.html">More about Ari &rarr;</a> <a href="sobre-mi.html" lang="es" hreflang="es">En español &rarr;</a></p>
           <div class="giveback">
             <p class="tag">Giving back</p>
@@ -550,21 +504,15 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
     </div>
   </section>
 
-  <!-- ===== THE THREE WAYS ===== -->
-  <section class="orbit" aria-label="Three ways to work together">
-    <div class="pin">
-      <div class="head" id="orbitHead">
-        <h2>Three ways<br>to work <b>together.</b></h2>
-        <p>All three are coaching, not therapy: <span class="dim">no diagnosis, no clinical record, no insurance.</span></p>
-      </div>
-      <div class="ballwrap" id="ball"><img src="assets/ball.avif?v=4" alt="" aria-hidden="true"></div>
-      <div class="pills" id="pills">
-        <svg class="rings" id="rings" aria-hidden="true"><ellipse></ellipse><ellipse></ellipse><ellipse></ellipse></svg>
-        <a class="electron" href="https://www.arileal.com/coaching.html" aria-label="Coaching" data-a="200" data-tilt="-28" data-speed="1"><img src="assets/motif-becoming.png" alt="" aria-hidden="true"><span>Coaching</span></a>
-        <a class="electron" href="https://www.arileal.com/integration.html" aria-label="Integration" data-a="20" data-tilt="32" data-speed="-.82"><img src="assets/motif-mystery.png" alt="" aria-hidden="true"><span>Integration</span></a>
-        <a class="electron" href="https://www.arileal.com/match-checking.html" aria-label="Relationships" data-a="110" data-tilt="90" data-speed=".9"><img src="assets/motif-kinship.png" alt="" aria-hidden="true"><span>Relationships</span></a>
-      </div>
-      <div class="over" id="orbitOver"><div><h2>All three start with a <b>free 15&#8209;minute call.</b></h2><a class="btn btn-night mag" id="orbitBook" href="https://book.carepatron.com/Ari-Leal--LLC/Ari?p=P2-YDHCMTzukZpEhNmncsw&amp;s=g0jdJdCH">Book the free call <i>&#8599;</i></a></div></div>
+  <!-- ===== THE PROMISE: the credo's second line, held still on one screen ===== -->
+  <section class="promise" aria-label="What is released in one level resonates throughout">
+    <div class="disc" aria-hidden="true"></div>
+    <div class="blob a" aria-hidden="true"></div>
+    <div class="blob b" aria-hidden="true"></div>
+    <div class="promise-in rise">
+      <h2>What is <b>released</b> in one level, resonates throughout</h2>
+      <p>Clinically trained. Coaching, not therapy: <span class="dim">no diagnosis, no clinical record, no insurance.</span></p>
+      <a class="btn btn-night mag" href="https://book.carepatron.com/Ari-Leal--LLC/Ari?p=P2-YDHCMTzukZpEhNmncsw&amp;s=g0jdJdCH">Book the free call <i>&#8599;</i></a>
     </div>
   </section>
 
@@ -579,19 +527,19 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
       </div>
       <div class="rows stagger">
         <a class="row" href="https://www.arileal.com/coaching.html">
-          <img src="assets/motif-becoming.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/motif-becoming.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
           <div><h3>Coaching</h3><p class="kicker">life direction and transitions</p></div>
           <p class="body">For people moving through a change in work, relationship, meaning, or identity. Structured, depth-oriented conversation with someone clinically trained.</p>
           <span class="go">Enter <i>&rarr;</i></span>
         </a>
         <a class="row" href="https://www.arileal.com/integration.html">
-          <img src="assets/motif-mystery.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/motif-mystery.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
           <div><h3>Integration</h3><p class="kicker">preparation and integration</p></div>
           <p class="body">For people working with psychedelic medicine — preparing well beforehand, and making sense of it in the months after. Coaching and education only.</p>
           <span class="go">Enter <i>&rarr;</i></span>
         </a>
         <a class="row" href="https://www.arileal.com/match-checking.html">
-          <img src="assets/motif-kinship.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="assets/motif-kinship.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy">
           <div><h3>Relationships</h3><p class="kicker">compatibility and couples work</p></div>
           <p class="body">A structured read on whether two people fit — come alone or together — plus ongoing sessions for couples who want to deepen what they have.</p>
           <span class="go">Enter <i>&rarr;</i></span>
@@ -740,9 +688,6 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
     document.querySelectorAll('.rise,.stagger').forEach(function(el){ el.classList.add('in'); });
   }
 
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('on', e.isIntersecting); }); }).observe(document.querySelector('.orbit'));
-  } else { document.querySelector('.orbit').classList.add('on'); }
 
   /* ---------- magnetic pills ---------- */
   var px = window.innerWidth/2, py = window.innerHeight/2;
@@ -773,40 +718,10 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
   function prog(el){ var r = el.getBoundingClientRect(); var total = el.offsetHeight - window.innerHeight; if(!(total > 0)) return 0; return clamp(-r.top / total, 0, 1); }
   function lerp(a,b,t){ return a + (b - a)*t; }
 
-  var journey = document.querySelector('.journey'), feel = document.querySelector('.feel'), orbitSec = document.querySelector('.orbit');
+  var journey = document.querySelector('.journey');
   var ticks = Array.prototype.slice.call(document.querySelectorAll('#ticks i'));
-  var fticks = Array.prototype.slice.call(document.querySelectorAll('#fticks i'));
-  var disc = document.getElementById('disc'), blobA = document.getElementById('blobA'), blobB = document.getElementById('blobB');
-  var stmt1 = document.getElementById('stmt1'), stmt2 = document.getElementById('stmt2');
-  var orbitHead = document.getElementById('orbitHead'), orbitOver = document.getElementById('orbitOver'), ball = document.getElementById('ball');
-  var pills = Array.prototype.slice.call(document.querySelectorAll('.electron'));
-  var rings = Array.prototype.slice.call(document.querySelectorAll('#rings ellipse'));
-  var orbitFade = 0, orbitR = 200, orbitOn = false, orbitT = 0, orbitSpeed = 1, orbitHover = false;
   var darks = Array.prototype.slice.call(document.querySelectorAll('.panel-night,.work'));
   var morph = 0, morphTarget = 0;
-
-  /* the three ways as electrons: each on its own tilted orbit around the soft ball */
-  function placeElectrons(){
-    var cx = 0, cy = 0, rx = orbitR, ry = orbitR * 0.34;
-    var box = document.getElementById('pills'), W = box.clientWidth, H = box.clientHeight;
-    pills.forEach(function(p, i){
-      var tilt = parseFloat(p.getAttribute('data-tilt')) * Math.PI / 180;
-      var th = parseFloat(p.getAttribute('data-a')) * Math.PI / 180 + (reduce ? 0 : orbitT * parseFloat(p.getAttribute('data-speed')));
-      var ex = rx * Math.cos(th), ey = ry * Math.sin(th);
-      var x = ex * Math.cos(tilt) - ey * Math.sin(tilt), y = ex * Math.sin(tilt) + ey * Math.cos(tilt);
-      var front = Math.sin(th);                       /* +1 nearest the viewer, -1 behind the ball */
-      var sc = 0.84 + 0.2 * (front + 1) / 2;
-      p.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
-      p.style.zIndex = front > 0 ? 4 : 1;
-      p.style.opacity = ((0.78 + 0.22 * (front + 1) / 2) * (1 - 0.88 * orbitFade)).toFixed(2);
-      p.style.pointerEvents = orbitFade > 0.6 ? 'none' : '';   /* once the closing line arrives, its button takes the click */
-      var r = rings[i]; if(r){ r.setAttribute('cx', W / 2); r.setAttribute('cy', H / 2); r.setAttribute('rx', rx.toFixed(1)); r.setAttribute('ry', ry.toFixed(1));
-        r.setAttribute('transform', 'rotate(' + (tilt * 180 / Math.PI).toFixed(2) + ' ' + W / 2 + ' ' + H / 2 + ')'); }
-    });
-  }
-  pills.forEach(function(p){ p.addEventListener('pointerenter', function(){ orbitHover = true; }); p.addEventListener('pointerleave', function(){ orbitHover = false; });
-    p.addEventListener('focus', function(){ orbitHover = true; }); p.addEventListener('blur', function(){ orbitHover = false; }); });
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ orbitOn = e.isIntersecting; }); }).observe(orbitSec); } else { orbitOn = true; }
 
   function paint(){
     var vw = window.innerWidth, vh = window.innerHeight;
@@ -816,42 +731,6 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
     morphTarget = clamp((pj / 0.9) * 4.2 - 0.1, 0, 4);
     var kk = Math.floor(morphTarget), active = (morphTarget - kk) < 0.55 ? kk : kk + 1;
     ticks.forEach(function(t,i){ t.classList.toggle('on', i === Math.min(4, active)); });
-
-    /* feeling: two glows inside a great disc; they turn, then gather into a sun over its rim */
-    var pf = prog(feel);
-    var a1 = clamp(pf / 0.12, 0, 1) * (1 - clamp((pf - 0.46) / 0.1, 0, 1));
-    var a2 = clamp((pf - 0.6) / 0.1, 0, 1);
-    var lift = reduce ? 0 : 24;
-    stmt1.style.opacity = a1.toFixed(2); stmt1.style.transform = 'translateY(' + ((1 - a1) * lift).toFixed(1) + 'px)';
-    stmt1.style.pointerEvents = a1 > .5 ? 'auto' : 'none';
-    var sun = reduce ? (pf < 0.55 ? 0 : 1) : ease(clamp((pf - 0.44) / 0.24, 0, 1));
-    var ang = (-130 + (reduce ? 40 : pf * 150)) * Math.PI / 180, R = Math.min(vw, vh) * 0.3;
-    var ax = Math.cos(ang) * R, ay = Math.sin(ang) * R * 0.9, bx = -ax * 1.05, by = -ay * 1.05;
-    var dy = sun * Math.min(vh * 0.52, disc.offsetWidth / 2 * 1.15 - vh * 0.08);   /* the rim settles a little above centre at every screen size */
-    blobA.style.transform = 'translate(' + lerp(ax, 0, sun).toFixed(1) + 'px,' + lerp(ay, -vh * 0.06, sun).toFixed(1) + 'px) rotate(' + lerp(35, 0, sun).toFixed(1) + 'deg) scale(' + lerp(1, .72, sun).toFixed(3) + ')';
-    blobB.style.transform = 'translate(' + lerp(bx, 0, sun).toFixed(1) + 'px,' + lerp(by, -vh * 0.06, sun).toFixed(1) + 'px) rotate(' + lerp(35, 0, sun).toFixed(1) + 'deg) scale(' + lerp(1, .6, sun).toFixed(3) + ')';
-    var dsc = lerp(reduce ? 1 : 0.92 + pf * 0.12, 1.15, sun);
-    disc.style.transform = 'translate(-50%, calc(-50% + ' + dy.toFixed(1) + 'px)) scale(' + dsc.toFixed(3) + ')';
-    var dR = disc.offsetWidth / 2 * dsc, s2h = stmt2.firstElementChild.offsetHeight;
-    var s2y = clamp(vh / 2 + dy - dR * 0.42, vh / 2, vh - s2h / 2 - 72) - vh / 2;   /* inside the disc, under its rim, clear of the ticks */
-    stmt2.style.opacity = a2.toFixed(2); stmt2.style.transform = 'translateY(' + (s2y + (1 - a2) * lift).toFixed(1) + 'px)';
-    fticks.forEach(function(t,i){ t.classList.toggle('on', i === (pf < 0.55 ? 0 : 1)); });
-
-    /* the three ways: pills drift outward, the ball comes forward, the line about the first call arrives */
-    var po = ease(prog(orbitSec)), drift = reduce ? 0 : po;
-    var base = small ? Math.min(vw * 0.34, 150) : Math.min(vw * 0.2, 290);
-    orbitR = Math.max(40, Math.min(base * (1.15 + 0.4 * drift), vw / 2 - 44));
-    placeElectrons();
-    var oh = 1 - clamp(po * 1.8, 0, 1);
-    orbitHead.style.opacity = oh.toFixed(2);
-    orbitHead.style.transform = reduce ? '' : 'translateY(' + ((1 - oh) * -18).toFixed(1) + 'px)';
-    var oo = clamp((po - 0.42) / 0.28, 0, 1);
-    orbitOver.style.opacity = oo.toFixed(2);
-    orbitOver.classList.toggle('live', oo > 0.6);
-    orbitFade = oo; document.getElementById('rings').style.opacity = (1 - 0.7 * oo).toFixed(2);
-    orbitOver.style.transform = reduce ? '' : 'translateY(' + ((1 - oo) * 20).toFixed(1) + 'px)';
-    ball.style.transform = reduce ? '' : 'translateY(' + (oo * -2).toFixed(1) + 'vh) scale(' + (1 + 0.12 * po).toFixed(3) + ')';
-    ball.style.opacity = (1 - 0.25 * oo).toFixed(2);
 
     /* nav turns light over the dark panels */
     var dark = false;
@@ -868,11 +747,6 @@ h1 b,h2 b{font-weight:400!important;color:var(--gold-deep)}
     morph += (morphTarget - morph) * (reduce || window.__instant ? 1 : 1 - Math.exp(-dt * 7));   /* soft glide: irons out mouse-wheel scroll steps */
     if(!isFinite(morph)) morph = isFinite(morphTarget) ? morphTarget : 0;
     if(Math.abs(morphTarget - morph) < .0005) morph = morphTarget;
-    if(orbitOn && !reduce){
-      orbitSpeed += ((orbitHover ? 0 : 1) - orbitSpeed) * (1 - Math.exp(-dt * 6));   /* slows to a stop under the pointer, so it can be clicked */
-      orbitT += dt * (2 * Math.PI / 46) * orbitSpeed;
-      placeElectrons();
-    }
     requestAnimationFrame(loop);
   })();
   paint();
