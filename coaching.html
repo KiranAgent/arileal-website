@@ -115,6 +115,47 @@
  ]
 }
 </script>
+<style>
+/* Coaching, middle sections (draft, Dec 2026): each section takes its form from what it says */
+.cx{padding:clamp(76px,9vw,140px) clamp(20px,4vw,56px)}.cx .cw{width:100%;max-width:1180px;margin:0 auto}
+.cx h2{font-size:clamp(2.3rem,4.4vw,3.9rem);line-height:1.04;text-wrap:balance}.cx p{font-size:18px;line-height:1.65;color:#3d3b35;max-width:60ch}
+.cx .ey{font-size:16px;font-weight:500;color:var(--accent);margin-bottom:12px}
+.cx .top2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);align-items:end}
+/* who: the four turning points, read one at a time */
+.turns{list-style:none;margin:clamp(40px,6vw,80px) 0 clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
+.turns li{font-family:var(--serif);font-size:clamp(1.9rem,4.5vw,4rem);line-height:1.1;padding:clamp(18px,2.4vw,34px) 0;border-bottom:1px solid var(--rule);color:#77736a;text-wrap:balance;transition:color .5s var(--out),padding-left .6s var(--out)}
+.turns li.on{color:var(--fg);padding-left:clamp(14px,3vw,44px)}
+.who .after{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);align-items:end}.cx .big{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;color:var(--accent)}
+/* the session */
+.sess{background:var(--shore)}.sess .cw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sess figure{border-radius:16px;overflow:hidden}.sess img{width:100%;height:100%;min-height:min(620px,70vh);object-fit:cover;object-position:54% 50%}
+.sess h2{font-size:clamp(2.2rem,3.6vw,3.2rem);margin-bottom:26px}.sess .tx p:not(.ey){padding:18px 0;border-top:1px solid var(--rule)}
+/* the working week */
+.nd .cw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);align-items:start}.nd h2{margin-bottom:28px}.nd .tx p+p{margin-top:20px}.cx p.ld{font-size:clamp(19px,1.6vw,22px);line-height:1.55;color:var(--fg)}
+.week{position:sticky;top:calc(var(--nav-h) + 24px)}.week svg{display:block;width:100%;font-family:var(--body)}
+.js .week .eve{opacity:.12;transition:opacity .7s var(--out);transition-delay:calc(var(--i)*.18s + .2s)}.js .week.on .eve{opacity:1}
+/* coaching, not treatment */
+.dif{background:var(--night);padding-bottom:0;overflow:hidden}.dif .cw{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.cx.dif p{color:#cfc7b9}.cx.dif .ey{color:var(--gold)}.dif h2{color:var(--ink)}
+.dif .hd{grid-column:1/-1}.dif .pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+.cx.dif .say{grid-column:8/-1;grid-row:3;align-self:end;font-family:var(--serif);font-size:clamp(2.2rem,3.9vw,3.6rem);line-height:1.08;color:var(--gold);max-width:none;margin:clamp(64px,9vw,140px) 0 28px;text-wrap:balance}
+.dif .me{grid-column:1/8;grid-row:3/5;align-self:end;justify-self:end;width:calc(100% + max(clamp(20px,4vw,56px),(100vw - 1180px)/2));max-width:none;height:auto;margin-top:clamp(40px,5vw,72px);--f:linear-gradient(90deg,#000 72%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask:var(--f);-webkit-mask-composite:source-in;mask:var(--f);mask-composite:intersect}
+.dif .say,.dif .tr{position:relative;z-index:1}.dif .tr{grid-column:8/-1;grid-row:4;align-self:start;padding-bottom:clamp(64px,8vw,120px)}
+/* time: one dot for every session */
+.ways{list-style:none;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--rule)}
+.ways li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(130px,2fr);gap:clamp(20px,4vw,56px);align-items:center;padding:26px 0;border-bottom:1px solid var(--rule)}
+.ways h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.05;margin-bottom:6px}.ways p{font-size:17px;line-height:1.5}.cx .ways .pr{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--fg);text-align:right}.ways .pr small{display:block;font-size:15px;color:#3d3b35;margin-top:6px}
+.dots{display:block;width:100%;overflow:visible}.dots path{fill:none;stroke:var(--rule);stroke-width:1.2}.dots circle{fill:var(--gold-deep)}
+.js .dots circle{opacity:.18;transition:opacity .35s linear;transition-delay:calc(var(--i)*.045s)}.js li.on .dots circle{opacity:1}
+.cost .nt{margin-top:28px}
+/* the free map */
+.map{background:var(--shore);padding-block:clamp(48px,5vw,76px)}.map .cw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) auto;gap:20px clamp(28px,4vw,64px);align-items:center}.map h2{font-size:clamp(1.9rem,2.8vw,2.6rem)}
+.ask .qs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}.ask .qa{max-width:none}.ask .qa summary{font-size:19px}.cx.ask{padding-top:clamp(76px,9vw,140px)}
+@media(max-width:860px){.cx .top2,.who .after,.sess .cw,.nd .cw,.map .cw,.ask .qs{grid-template-columns:1fr}.map .pill{justify-self:start}.week{position:static;max-width:440px}.sess img{min-height:0;aspect-ratio:4/3.4}
+.dif .pair{grid-template-columns:1fr}.cx.dif .say{grid-column:1/-1;grid-row:auto}.dif .tr{grid-column:1/-1;grid-row:auto;padding-bottom:12px}.dif .me{grid-column:1/-1;grid-row:auto;order:9;justify-self:stretch;width:calc(100% + 2*clamp(20px,4vw,56px));margin:20px calc(-1*clamp(20px,4vw,56px)) 0;aspect-ratio:1/1.02;object-fit:cover;object-position:46% 50%;--f:linear-gradient(transparent,#000 14%)}
+.ways li{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px}.ways .dots{grid-column:1/-1}.ways li>div{grid-column:1}}
+@media(max-width:480px){.ways li{grid-template-columns:1fr}.cx .ways .pr{text-align:left}.ways .pr small{display:inline;margin-left:8px}}
+@media(prefers-reduced-motion:reduce){.turns li,.week .eve,.dots circle{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -161,79 +202,72 @@
   </div>
 </section>
 
-<section class="panel svc" id="read" data-tone="light">
-  <div class="wrap"><div class="col">
+<section class="panel cx who" id="read" data-tone="light"><div class="cw">
+  <div class="top2"><div><p class="ey">Who this is for</p><h2>People at a turning point.</h2></div><p class="open">Most people come here at a turning point.</p></div>
+  <ul class="turns" id="turns">
+    <li>A job that no longer fits.</li>
+    <li>A relationship that ended, or needs to.</li>
+    <li>A ceremony that opened something you haven't been able to put down.</li>
+    <li>A life that looks right and doesn't feel right.</li>
+  </ul>
+  <div class="after"><p>You are not in crisis. You are functioning. And you know the question you're carrying is larger than a technique will answer.</p><p class="big">That's the work.</p></div>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Who this is for</p>
-      <h2>People at a turning point.</h2></div>
-      <p class="lead">Most people come here at a turning point. A job that no longer fits. A relationship that ended, or needs to. A ceremony that opened something you haven't been able to put down. A life that looks right and doesn't feel right.</p>
-      <p>You are not in crisis. You are functioning. And you know the question you're carrying is larger than a technique will answer.</p>
-      <p class="short">That's the work.</p>
-    </div>
+<section class="panel cx sess" data-tone="light"><div class="cw">
+  <figure><img src="assets/ari-desk.jpg" width="1024" height="768" alt="Ari Leal at his desk, hands folded, in front of a wall of books" loading="lazy"></figure>
+  <div class="tx"><p class="ey">What happens in a session</p><h2>Sixty minutes, by video.</h2>
+    <p>You bring what's alive right now. A decision. A pattern you keep repeating. A question you can't set down.</p>
+    <p>I listen for what's underneath it. Then I say what I see, plainly, and ask the questions that move it. When direction helps, I give it.</p>
+    <p>You leave with something you can actually do before we meet again. The work between sessions is yours. The sessions are where it gets seen clearly.</p></div>
+</div></section>
 
-    <div class="beat" id="neurodivergent"><div class="beat-head">
-      <p class="eyebrow">Neurodivergent adults</p>
-      <h2>Coaching for ADHD and autistic adults.</h2></div>
-      <p class="lead">This part of my coaching is for ADHD and autistic adults who want the practical side of life to work better: starting a task and finishing it, keeping a calendar that tells the truth, paying the bill before the second notice arrives, and getting through the workweek with something left for the evening.</p>
-      <p>We work on one life skill at a time, at a pace you can keep: routines that fit the way your attention actually moves, ways of planning that survive a bad week, how to ask for what you need at work or at home, and how to spend your energy so the things that matter get the best of it. The systems are built around your wiring, so they have a fair chance of outlasting the first enthusiastic week.</p>
-      <p>This is coaching. I don't diagnose ADHD or autism, and this work doesn't replace an evaluation, medication or therapy; it can sit alongside them. If something calls for one of those, I'll say so and help you find it. Sessions and prices are the same as the rest of my coaching.</p>
-    </div>
+<section class="panel cx nd" id="neurodivergent" data-tone="light"><div class="cw">
+  <div class="tx"><p class="ey">Neurodivergent adults</p><h2>Coaching for ADHD and autistic adults.</h2>
+    <p class="ld">This part of my coaching is for ADHD and autistic adults who want the practical side of life to work better: starting a task and finishing it, keeping a calendar that tells the truth, paying the bill before the second notice arrives, and getting through the workweek with something left for the evening.</p>
+    <p>We work on one life skill at a time, at a pace you can keep: routines that fit the way your attention actually moves, ways of planning that survive a bad week, how to ask for what you need at work or at home, and how to spend your energy so the things that matter get the best of it. The systems are built around your wiring, so they have a fair chance of outlasting the first enthusiastic week.</p>
+    <p>This is coaching. I don't diagnose ADHD or autism, and this work doesn't replace an evaluation, medication or therapy; it can sit alongside them. If something calls for one of those, I'll say so and help you find it. Sessions and prices are the same as the rest of my coaching.</p></div>
+  <div class="week"><svg viewBox="0 0 420 470" aria-hidden="true"><rect x="1" y="1" width="418" height="468" rx="16" fill="#F3F1EC" stroke="#C3BEB1"/><path d="M349 17a10 10 0 1 0 8 15a8.4 8.4 0 0 1-8-15z" fill="#7A5A28"/><text x="32" y="73" font-size="19" fill="#0A0F19">Mon</text><rect x="96" y="46" width="276" height="42" rx="10" fill="#E4E1D8"/><rect x="96.0" y="46" width="67.2" height="42" rx="8" fill="#2B3550"/><rect x="168.0" y="46" width="40.0" height="42" rx="8" fill="#46526F"/><rect x="212.9" y="46" width="43.2" height="42" rx="8" fill="#6C7690"/><rect class="eve" style="--i:0" x="311.3" y="46" width="60.7" height="42" rx="10" fill="#E2B45C"/><text x="32" y="155" font-size="19" fill="#0A0F19">Tue</text><rect x="96" y="128" width="276" height="42" rx="10" fill="#E4E1D8"/><rect x="96.0" y="128" width="54.1" height="42" rx="8" fill="#2B3550"/><rect x="155.9" y="128" width="67.6" height="42" rx="8" fill="#46526F"/><rect x="229.3" y="128" width="59.9" height="42" rx="8" fill="#6C7690"/><rect class="eve" style="--i:1" x="311.3" y="128" width="60.7" height="42" rx="10" fill="#E2B45C"/><text x="32" y="237" font-size="19" fill="#0A0F19">Wed</text><rect x="96" y="210" width="276" height="42" rx="10" fill="#E4E1D8"/><rect x="96.0" y="210" width="53.3" height="42" rx="8" fill="#2B3550"/><rect x="153.1" y="210" width="31.7" height="42" rx="8" fill="#46526F"/><rect x="188.7" y="210" width="34.3" height="42" rx="8" fill="#6C7690"/><rect class="eve" style="--i:2" x="311.3" y="210" width="60.7" height="42" rx="10" fill="#E2B45C"/><text x="32" y="319" font-size="19" fill="#0A0F19">Thu</text><rect x="96" y="292" width="276" height="42" rx="10" fill="#E4E1D8"/><rect x="96.0" y="292" width="57.2" height="42" rx="8" fill="#2B3550"/><rect x="159.3" y="292" width="71.5" height="42" rx="8" fill="#46526F"/><rect x="236.9" y="292" width="63.3" height="42" rx="8" fill="#6C7690"/><rect class="eve" style="--i:3" x="311.3" y="292" width="60.7" height="42" rx="10" fill="#E2B45C"/><text x="32" y="401" font-size="19" fill="#0A0F19">Fri</text><rect x="96" y="374" width="276" height="42" rx="10" fill="#E4E1D8"/><rect x="96.0" y="374" width="71.9" height="42" rx="8" fill="#2B3550"/><rect x="173.0" y="374" width="42.8" height="42" rx="8" fill="#46526F"/><rect x="220.9" y="374" width="46.2" height="42" rx="8" fill="#6C7690"/><rect class="eve" style="--i:4" x="311.3" y="374" width="60.7" height="42" rx="10" fill="#E2B45C"/></svg></div>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">What happens in a session</p>
-      <h2>Sixty minutes, by video.</h2></div>
-      <p>You bring what's alive right now. A decision. A pattern you keep repeating. A question you can't set down.</p>
-      <p>I listen for what's underneath it. Then I say what I see, plainly, and ask the questions that move it. When direction helps, I give it.</p>
-      <p>You leave with something you can actually do before we meet again. The work between sessions is yours. The sessions are where it gets seen clearly.</p>
-    </div>
+<section class="panel cx dif" data-tone="dark"><div class="cw">
+  <div class="hd"><p class="ey">How this differs from therapy</p><h2>This is coaching, not treatment.</h2></div>
+  <div class="pair"><p>Therapy treats conditions. It works through diagnosis, often through insurance, toward relief and healing.</p>
+  <p>Coaching does something else. No diagnosis. No clinical record. No insurance. The focus is direction: what's true for you now, and what you do about it.</p></div>
+  <p class="say">Therapy tends what was hurt. This work is about who you're becoming.</p>
+  <img class="me" src="assets/ari-books.jpg" width="1024" height="768" alt="Ari Leal standing in front of his bookshelves, looking to one side" loading="lazy">
+  <p class="tr">I'm clinically trained. That matters for one reason: if what comes up needs treatment, I'll tell you, and help you find it.</p>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">How this differs from therapy</p>
-      <h2>This is coaching, not treatment.</h2></div>
-      <p>Therapy treats conditions. It works through diagnosis, often through insurance, toward relief and healing.</p>
-      <p>Coaching does something else. No diagnosis. No clinical record. No insurance. The focus is direction: what's true for you now, and what you do about it.</p>
-      <p class="pull">Therapy tends what was hurt. This work is about who you're becoming.</p>
-      <p>I'm clinically trained. That matters for one reason: if what comes up needs treatment, I'll tell you, and help you find it.</p>
-    </div>
+<section class="panel cx cost" data-tone="light"><div class="cw">
+  <div class="top2"><div><p class="ey">Time and cost</p><h2>One session, or a longer arc.</h2></div><p>Most people start with a single session and decide from there. If the work wants more time, there are longer arcs. The rate per session comes down as the commitment goes up.</p></div>
+  <ol class="ways" id="ways">
+<li><svg class="dots" viewBox="0 0 415 64" aria-hidden="true"><circle cx="8.0" cy="50.0" r="4.4" style="--i:0"/></svg><div><h3>The Session</h3><p>One 60-minute conversation. For when one thing needs to be seen clearly.</p></div><p class="pr">$150</p></li>
+<li><svg class="dots" viewBox="0 0 415 64" aria-hidden="true"><path d="M8 50Q23.5 42.6 39.0 50"/><circle cx="8.0" cy="50.0" r="4.4" style="--i:0"/><circle cx="23.5" cy="46.3" r="4.4" style="--i:1"/><circle cx="39.0" cy="50.0" r="4.4" style="--i:2"/></svg><div><h3>The Short Arc</h3><p>Three sessions. For moving through one specific change.</p></div><p class="pr">$140 <small>per session · $420</small></p></li>
+<li><svg class="dots" viewBox="0 0 415 64" aria-hidden="true"><path d="M8 50Q93.2 9.1 178.5 50"/><circle cx="8.0" cy="50.0" r="4.4" style="--i:0"/><circle cx="23.5" cy="43.2" r="4.4" style="--i:1"/><circle cx="39.0" cy="37.8" r="4.4" style="--i:2"/><circle cx="54.5" cy="33.8" r="4.4" style="--i:3"/><circle cx="70.0" cy="31.1" r="4.4" style="--i:4"/><circle cx="85.5" cy="29.7" r="4.4" style="--i:5"/><circle cx="101.0" cy="29.7" r="4.4" style="--i:6"/><circle cx="116.5" cy="31.1" r="4.4" style="--i:7"/><circle cx="132.0" cy="33.8" r="4.4" style="--i:8"/><circle cx="147.5" cy="37.8" r="4.4" style="--i:9"/><circle cx="163.0" cy="43.2" r="4.4" style="--i:10"/><circle cx="178.5" cy="50.0" r="4.4" style="--i:11"/></svg><div><h3>The Season</h3><p>Twelve weekly sessions over three months. For a change that needs sustained attention.</p></div><p class="pr">$135 <small>per session · $1,620</small></p></li>
+<li><svg class="dots" viewBox="0 0 415 64" aria-hidden="true"><path d="M8 50Q201.8 -18.0 395.5 50"/><circle cx="8.0" cy="50.0" r="4.4" style="--i:0"/><circle cx="23.5" cy="44.8" r="4.4" style="--i:1"/><circle cx="39.0" cy="40.0" r="4.4" style="--i:2"/><circle cx="54.5" cy="35.6" r="4.4" style="--i:3"/><circle cx="70.0" cy="31.7" r="4.4" style="--i:4"/><circle cx="85.5" cy="28.2" r="4.4" style="--i:5"/><circle cx="101.0" cy="25.2" r="4.4" style="--i:6"/><circle cx="116.5" cy="22.6" r="4.4" style="--i:7"/><circle cx="132.0" cy="20.4" r="4.4" style="--i:8"/><circle cx="147.5" cy="18.7" r="4.4" style="--i:9"/><circle cx="163.0" cy="17.4" r="4.4" style="--i:10"/><circle cx="178.5" cy="16.5" r="4.4" style="--i:11"/><circle cx="194.0" cy="16.1" r="4.4" style="--i:12"/><circle cx="209.5" cy="16.1" r="4.4" style="--i:13"/><circle cx="225.0" cy="16.5" r="4.4" style="--i:14"/><circle cx="240.5" cy="17.4" r="4.4" style="--i:15"/><circle cx="256.0" cy="18.7" r="4.4" style="--i:16"/><circle cx="271.5" cy="20.4" r="4.4" style="--i:17"/><circle cx="287.0" cy="22.6" r="4.4" style="--i:18"/><circle cx="302.5" cy="25.2" r="4.4" style="--i:19"/><circle cx="318.0" cy="28.2" r="4.4" style="--i:20"/><circle cx="333.5" cy="31.7" r="4.4" style="--i:21"/><circle cx="349.0" cy="35.6" r="4.4" style="--i:22"/><circle cx="364.5" cy="40.0" r="4.4" style="--i:23"/><circle cx="380.0" cy="44.8" r="4.4" style="--i:24"/><circle cx="395.5" cy="50.0" r="4.4" style="--i:25"/></svg><div><h3>The Long Walk</h3><p>Twenty-six sessions over a year, every other week. For the deep work, at a pace you can keep.</p></div><p class="pr">$125 <small>per session · $3,250</small></p></li>
+  </ol>
+  <p class="nt">Sessions are by video, wherever you are. Arcs are set up after the first conversation. If the price is the only thing between you and the work, write to me.</p>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Time and cost</p>
-      <h2>One session, or a longer arc.</h2></div>
-      <p>Most people start with a single session and decide from there. If the work wants more time, there are longer arcs. The rate per session comes down as the commitment goes up.</p>
-      <div class="arcs">
-        <div class="arc"><div class="name">The Session</div><div class="d">One 60-minute conversation. For when one thing needs to be seen clearly.</div><div class="price">$150</div></div>
-        <div class="arc"><div class="name">The Short Arc</div><div class="d">Three sessions. For moving through one specific change.</div><div class="price">$140 <small>per session · $420</small></div></div>
-        <div class="arc"><div class="name">The Season</div><div class="d">Twelve weekly sessions over three months. For a change that needs sustained attention.</div><div class="price">$135 <small>per session · $1,620</small></div></div>
-        <div class="arc"><div class="name">The Long Walk</div><div class="d">Twenty-six sessions over a year, every other week. For the deep work, at a pace you can keep.</div><div class="price">$125 <small>per session · $3,250</small></div></div>
-      </div>
-      <p class="arcs-note">Sessions are by video, wherever you are. Arcs are set up after the first conversation. If the price is the only thing between you and the work, write to me.</p>
-    </div>
+<section class="panel cx map" data-tone="light"><div class="cw">
+  <div><p class="ey">Before we talk</p><h2>Read first, if you’d like.</h2></div>
+  <p>If what’s moving is spiritual, or hard to name, The Holding Map can help you see where it sits before we talk. It’s free.</p>
+  <a class="pill pill--ghost" href="holding-map.html">The Holding Map</a>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Before we talk</p>
-      <h2>Read first, if you’d like.</h2></div>
-      <p>If what’s moving is spiritual, or hard to name, The Holding Map can help you see where it sits before we talk. It’s free.</p>
-      <p style="margin-top:22px"><a class="pill pill--ghost" href="holding-map.html">The Holding Map</a></p>
-    </div>
-
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Questions</p>
-      <h2>Answered plainly.</h2></div>
+<section class="panel svc cx ask" data-tone="light"><div class="cw">
+  <div class="qs"><div><p class="ey">Questions</p><h2>Answered plainly.</h2></div><div>
       <details class="qa"><summary>Who is coaching for?</summary><p>People who are functioning well and facing a question bigger than a technique: a career that no longer fits, a relationship at a crossroads, a life that looks right on paper and doesn’t feel right.</p></details>
       <details class="qa"><summary>Do I need to know what I want to work on?</summary><p>No. Bring what’s alive right now — a decision, a pattern, a question you can’t set down. We find the root of it together.</p></details>
       <details class="qa"><summary>Where are sessions, and what do they cost?</summary><p>By video, anywhere in the United States, in English or Spanish. A single session is $150; longer arcs bring it down to $125. The first conversation is a free 15 minutes.</p></details>
       <details class="qa"><summary>Do you take insurance?</summary><p>No. Coaching isn’t billed to insurance: no diagnosis, no clinical record.</p></details>
-    </div>
-
+  </div></div>
     <div class="switch">
       <span class="lbl">Other rooms</span>
       <a class="room" href="integration.html"><img src="assets/motif-mystery.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy"><span><b>Integration</b><i>preparation and integration</i></span><em aria-hidden="true">&rarr;</em></a>
       <a class="room" href="match-checking.html"><img src="assets/motif-kinship.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy"><span><b>Relationships</b><i>compatibility and couples work</i></span><em aria-hidden="true">&rarr;</em></a>
     </div>
-
-  </div></div>
-</section>
+</div></section>
 
 <section class="panel" id="begin" data-tone="light">
   <div class="night-card" data-tone="dark">
@@ -287,7 +321,7 @@
     for(var i=0;i<darks.length;i++){var r=darks[i].getBoundingClientRect();
       if(r.top<=40&&r.bottom>=40){dark=true;full=!darks[i].classList.contains('night-card');break;}}
     body.classList.toggle('dark-nav',dark);
-    body.classList.toggle('scrolled',window.scrollY>24&&(!dark||full));
+    body.classList.toggle('scrolled',window.scrollY>24&&(!dark||full||window.innerWidth<700));
   }
   var tick=false;
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;paint();});}},{passive:true});
@@ -323,6 +357,12 @@
       b.addEventListener('pointerleave',function(){tx=0;ty=0;kick();});
     });
   }
+  /* coaching: the line nearest the middle is the one being read; dots and evenings fill in once */
+  var turns=[].slice.call(document.querySelectorAll('#turns li'));
+  function readTurn(){var m=innerHeight*.52,b=null,d=1e9;turns.forEach(function(l){var r=l.getBoundingClientRect(),x=Math.abs(r.top+r.height/2-m);if(x<d){d=x;b=l;}});turns.forEach(function(l){l.classList.toggle('on',l===b);});}
+  window.addEventListener('scroll',function(){requestAnimationFrame(readTurn);},{passive:true});readTurn();
+  var once=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');once.unobserve(e.target);}});},{threshold:.5});
+  [].slice.call(document.querySelectorAll('#ways li,.week')).forEach(function(e){once.observe(e);});
 })();
 </script>
 </body>
