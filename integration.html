@@ -91,6 +91,40 @@
  ]
 }
 </script>
+<style>
+/* Integration, middle sections (draft, Dec 2026) */
+.cx{padding:clamp(76px,9vw,140px) clamp(20px,4vw,56px)}.cx .cw{width:100%;max-width:1180px;margin:0 auto}
+.cx h2{font-size:clamp(2.3rem,4.4vw,3.9rem);line-height:1.04;text-wrap:balance}.cx p{font-size:18px;line-height:1.65;color:#3d3b35;max-width:60ch}
+.cx .ey{font-size:16px;font-weight:500;color:var(--accent);margin-bottom:12px}
+.ask .qs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}.ask .qa{max-width:none}.ask .qa summary{font-size:19px}.cx.ask{padding-top:clamp(76px,9vw,140px)}
+.cx p.ld{font-size:clamp(20px,1.9vw,25px);line-height:1.45;color:var(--fg)}
+/* the season: days before, the night, the days after */
+.moonline{display:block;width:100%;margin:clamp(20px,3vw,40px) 0 clamp(12px,1.6vw,20px);overflow:visible}.moonline .bf{fill:#8d887c}.moonline .nt{fill:var(--night)}.moonline .mn{fill:var(--gold)}.moonline .af{fill:var(--gold-deep)}
+.js .moonline .bf circle,.js .moonline .af circle{opacity:0;transition:opacity .5s linear;transition-delay:calc(var(--i)*.04s)}.js .moonline.on circle{opacity:1!important}
+.bfaf{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6.2fr);gap:20px clamp(48px,9vw,130px)}.bfaf .ld{max-width:26ch}
+#read.cx{padding-bottom:clamp(76px,9vw,140px);padding-top:clamp(76px,9vw,140px)}
+.who .after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:end;margin-top:clamp(56px,7vw,104px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--rule)}
+.cx .big{font-family:var(--serif);font-size:clamp(2rem,3.4vw,3rem);line-height:1.1;color:var(--accent);max-width:none;text-wrap:balance}
+/* before and after */
+.sess{background:var(--shore)}.ba{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--rule)}.ba p{padding:clamp(24px,3vw,40px) clamp(24px,4vw,64px) 0 0}.ba p+p{border-left:1px solid var(--rule);padding-left:clamp(24px,4vw,64px);padding-right:0}
+.ba b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.1;color:var(--fg);margin-bottom:16px}
+.cx .turn{font-family:var(--serif);font-size:clamp(2.5rem,6.3vw,5.8rem);line-height:1.04;color:var(--accent);max-width:none;margin:clamp(72px,9vw,136px) 0 clamp(32px,4vw,56px);text-wrap:balance}.sess .both{margin-left:auto;max-width:46ch}
+/* stated plainly */
+.plain .cw{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:28px clamp(32px,6vw,96px)}.plain .tx p+p{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+/* lineage */
+.lin{position:relative;overflow:hidden;background:#141c1b;display:grid;align-items:center;min-height:min(860px,96vh)}.lin img{position:absolute;left:0;bottom:0;height:100%;width:72%;object-fit:cover;object-position:62% 30%;-webkit-mask:linear-gradient(90deg,#000 58%,transparent);mask:linear-gradient(90deg,#000 58%,transparent)}
+.lin .cw{position:relative}.lin .tx{margin-left:auto;width:min(500px,44%)}.lin h2{color:var(--ink);margin-bottom:24px}.cx.lin p{color:#d6cfc2}.cx.lin .ey{color:var(--gold)}.cx.lin .yrs{font-family:var(--serif);font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.12;color:var(--gold);margin-top:34px;text-wrap:balance}
+/* the journal: its cover and its four parts, in the order the sentence names them */
+.jr .hd{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px clamp(32px,6vw,96px);align-items:end}.jr .pill{margin-top:24px}
+.pls{display:flex;gap:clamp(10px,1.3vw,18px);margin-top:clamp(40px,5vw,68px)}.pls img{display:block;flex:.6667 1 0;min-width:0;width:0;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px}.pls img:first-child{flex-grow:.773;aspect-ratio:800/1035}
+/* reading */
+.rd{background:var(--shore)}.rd .cw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}.rd h2{margin-bottom:22px}.rd ul{list-style:none;border-top:1px solid var(--rule)}
+.rd li a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.1;color:var(--fg);text-decoration:none;transition:padding-left .5s var(--out),color .3s}.rd li a:hover,.rd li a:focus-visible{padding-left:14px;color:var(--accent)}.rd em{font:400 22px var(--body);color:var(--accent)}
+@media(max-width:860px){.who .after,.plain .cw,.jr .hd,.rd .cw,.ask .qs{grid-template-columns:1fr}.moonline .bf circle{r:6px}.moonline .af circle{r:8px}
+.lin{display:block;min-height:0;padding-top:0}.lin img{position:static;display:block;width:calc(100% + 2*clamp(20px,4vw,56px));max-width:none;height:auto;margin:0 calc(-1*clamp(20px,4vw,56px));aspect-ratio:1/1;object-position:54% 0;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}.lin .tx{width:auto;margin-top:-20px}}
+@media(max-width:600px){.bfaf,.ba{grid-template-columns:1fr}.ba p{padding-right:0}.ba p+p{border-left:0;padding-left:0;border-top:1px solid var(--rule);margin-top:28px}.pls{flex-wrap:wrap}.pls img{flex:0 0 calc(50% - 5px);width:auto}.pls img:first-child{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.moonline circle,.rd li a{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -137,70 +171,50 @@
   </div>
 </section>
 
-<section class="panel svc" id="read" data-tone="light">
-  <div class="wrap"><div class="col">
+<section class="panel cx who" id="read" data-tone="light"><div class="cw">
+  <p class="ey">Who this is for</p><h2>The season around a ceremony.</h2>
+  <svg class="moonline" id="arc" viewBox="0 0 1180 300" aria-hidden="true"><g class="bf"><circle cx="8" cy="150" r="4" style="--i:0"/><circle cx="32" cy="150" r="4" style="--i:1"/><circle cx="56" cy="150" r="4" style="--i:2"/><circle cx="80" cy="150" r="4" style="--i:3"/><circle cx="104" cy="150" r="4" style="--i:4"/><circle cx="128" cy="150" r="4" style="--i:5"/><circle cx="152" cy="150" r="4" style="--i:6"/><circle cx="176" cy="150" r="4" style="--i:7"/><circle cx="200" cy="150" r="4" style="--i:8"/><circle cx="224" cy="150" r="4" style="--i:9"/><circle cx="248" cy="150" r="4" style="--i:10"/><circle cx="272" cy="150" r="4" style="--i:11"/><circle cx="296" cy="150" r="4" style="--i:12"/><circle cx="320" cy="150" r="4" style="--i:13"/><circle cx="344" cy="150" r="4" style="--i:14"/></g><circle class="nt" cx="456" cy="150" r="92"/><path class="mn" d="M470 108a44 44 0 1 0 28 62a36 36 0 0 1-28-62z"/><g class="af"><circle cx="572.0" cy="112.6" r="5" style="--i:18"/><circle cx="594.2" cy="82.4" r="5" style="--i:19"/><circle cx="616.4" cy="97.4" r="5" style="--i:20"/><circle cx="638.6" cy="139.9" r="5" style="--i:21"/><circle cx="660.8" cy="179.8" r="5" style="--i:22"/><circle cx="683.0" cy="194.5" r="5" style="--i:23"/><circle cx="705.2" cy="180.4" r="5" style="--i:24"/><circle cx="727.4" cy="151.5" r="5" style="--i:25"/><circle cx="749.6" cy="127.5" r="5" style="--i:26"/><circle cx="771.8" cy="121.3" r="5" style="--i:27"/><circle cx="794.0" cy="133.0" r="5" style="--i:28"/><circle cx="816.2" cy="152.2" r="5" style="--i:29"/><circle cx="838.4" cy="166.3" r="5" style="--i:30"/><circle cx="860.6" cy="168.2" r="5" style="--i:31"/><circle cx="882.8" cy="159.1" r="5" style="--i:32"/><circle cx="905.0" cy="146.6" r="5" style="--i:33"/><circle cx="927.2" cy="138.5" r="5" style="--i:34"/><circle cx="949.4" cy="138.7" r="5" style="--i:35"/><circle cx="971.6" cy="145.4" r="5" style="--i:36"/><circle cx="993.8" cy="153.4" r="5" style="--i:37"/><circle cx="1016.0" cy="157.9" r="5" style="--i:38"/><circle cx="1038.2" cy="156.8" r="5" style="--i:39"/><circle cx="1060.4" cy="152.1" r="5" style="--i:40"/><circle cx="1082.6" cy="147.0" r="5" style="--i:41"/><circle cx="1104.8" cy="144.7" r="5" style="--i:42"/><circle cx="1127.0" cy="145.9" r="5" style="--i:43"/><circle cx="1149.2" cy="149.3" r="5" style="--i:44"/><circle cx="1171.4" cy="152.3" r="5" style="--i:45"/></g></svg>
+  <div class="bfaf"><p class="ld">You have a retreat booked and want to arrive ready.</p><p class="ld">Or you came back three weeks ago and can't explain it to anyone.</p></div>
+  <div class="after"><p>Maybe you've been microdosing and something is shifting. Maybe a journey showed you something about your marriage, your work, your faith, and now you have to decide what to do with it. Maybe it was hard, and it hasn't settled.</p><p class="big">Most people arrive in the middle. The insight was real. Ordinary life hasn't caught up.</p></div>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Who this is for</p>
-      <h2>The season around a ceremony.</h2></div>
-      <p class="lead">You have a retreat booked and want to arrive ready. Or you came back three weeks ago and can't explain it to anyone.</p>
-      <p>Maybe you've been microdosing and something is shifting. Maybe a journey showed you something about your marriage, your work, your faith, and now you have to decide what to do with it. Maybe it was hard, and it hasn't settled.</p>
-      <p class="short">Most people arrive in the middle. The insight was real. Ordinary life hasn't caught up.</p>
-    </div>
+<section class="panel cx sess" data-tone="light"><div class="cw">
+  <p class="ey">What happens in a session</p><h2>Sixty minutes, by video. $150.</h2>
+  <div class="ba"><p><b>Before a ceremony:</b> what you're actually going in for. How to prepare. Who's around you, and what the week after looks like.</p><p><b>After:</b> what happened, and what it means. Settling it in your body and your routine. Turning what you saw into what you do &mdash; in your relationships, your work, your days.</p></div>
+  <p class="turn">The experience is not the transformation. What you do with it is.</p>
+  <p class="both">Most seasons need both. Nothing gets forced into a framework. Nothing you saw gets pathologized.</p>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">What happens in a session</p>
-      <h2>Sixty minutes, by video. $150.</h2></div>
-      <p><b style="color:var(--fg);font-weight:400">Before a ceremony:</b> what you're actually going in for. How to prepare. Who's around you, and what the week after looks like.</p>
-      <p><b style="color:var(--fg);font-weight:400">After:</b> what happened, and what it means. Settling it in your body and your routine. Turning what you saw into what you do &mdash; in your relationships, your work, your days.</p>
-      <p class="pull">The experience is not the transformation. What you do with it is.</p>
-      <p>Most seasons need both. Nothing gets forced into a framework. Nothing you saw gets pathologized.</p>
-    </div>
+<section class="panel cx plain" data-tone="light"><div class="cw">
+  <div><p class="ey">What this is and isn't</p><h2>Coaching and education. Stated plainly.</h2></div>
+  <div class="tx"><p class="ld">This is coaching and education. It is not psychotherapy, medical care, or treatment. Nothing here provides, encourages, or sources controlled substances.</p><p>What happens in ceremony belongs to you and the tradition that holds it. This is the work around it. If what comes up needs clinical care, I'll say so and help you find it.</p></div>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">What this is and isn't</p>
-      <h2>Coaching and education. Stated plainly.</h2></div>
-      <p>This is coaching and education. It is not psychotherapy, medical care, or treatment. Nothing here provides, encourages, or sources controlled substances.</p>
-      <p>What happens in ceremony belongs to you and the tradition that holds it. This is the work around it. If what comes up needs clinical care, I'll say so and help you find it.</p>
-    </div>
+<section class="panel cx lin" data-tone="dark"><img src="assets/ari-green.jpg" width="1024" height="768" alt="Ari Leal, looking to one side against a dark green wall" loading="lazy"><div class="cw">
+  <div class="tx"><p class="ey">Where this comes from</p><h2>Lineage.</h2><p>I come to this through study and through blood. My ancestry is Ta&iacute;no, and in that lineage the medicine was always ceremony, never recreation. That shapes how I work: preparation over impulse, reverence over novelty, and the long view.</p><p class="yrs">What opens in a night is lived out over years.</p></div>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Where this comes from</p>
-      <h2>Lineage.</h2></div>
-      <p>I come to this through study and through blood. My ancestry is Ta&iacute;no, and in that lineage the medicine was always ceremony, never recreation. That shapes how I work: preparation over impulse, reverence over novelty, and the long view. What opens in a night is lived out over years.</p>
-    </div>
+<section class="panel cx jr" data-tone="light"><div class="cw">
+  <div class="hd"><div><p class="ey">A tool for the season</p><h2>UNFOLD &mdash; a <span style="white-space:nowrap">90-day</span> journal.</h2></div><div><p>For the days between sessions. A print journal built to sit beside your practice: daily pages, ceremony pages, practices, the long view. It holds a season. It doesn't prescribe one.</p><a class="pill pill--ghost" href="unfold.html">See the journal</a></div></div>
+  <div class="pls"><img src="assets/unfold-cover-kdp.jpg" width="1000" height="1294" alt="Cover of the UNFOLD journal" loading="lazy"><img src="assets/plate-daily.jpg" width="600" height="900" alt="The Daily Pages plate from the journal" loading="lazy"><img src="assets/plate-ceremony.jpg" width="600" height="900" alt="The Ceremony plate from the journal" loading="lazy"><img src="assets/plate-practices.jpg" width="600" height="900" alt="The Practices plate from the journal" loading="lazy"><img src="assets/plate-longview.jpg" width="600" height="900" alt="The Long View plate from the journal" loading="lazy"></div>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">A tool for the season</p>
-      <h2>UNFOLD &mdash; a 90-day journal.</h2></div>
-      <p>For the days between sessions. A print journal built to sit beside your practice: daily pages, ceremony pages, practices, the long view. It holds a season. It doesn't prescribe one.</p>
-      <p style="margin-top:22px"><a class="pill pill--ghost" href="unfold.html">See the journal</a></p>
-    </div>
+<section class="panel cx rd" data-tone="light"><div class="cw">
+  <div><p class="ey">Before we talk</p><h2>Read first, if you’d like.</h2><p>Not sure where the experience is sitting in your life now? The Holding Map is a free place to start. If you came back in the last month, After the Ceremony is written for where you are.</p></div>
+  <ul><li><a href="holding-map.html">The Holding Map <em aria-hidden="true">&rarr;</em></a></li><li><a href="after-the-ceremony.html">After the Ceremony <em aria-hidden="true">&rarr;</em></a></li><li><a href="article-pharmacology-revolution.html">The field in 2026 <em aria-hidden="true">&rarr;</em></a></li></ul>
+</div></section>
 
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Before we talk</p>
-      <h2>Read first, if you’d like.</h2></div>
-      <p>Not sure where the experience is sitting in your life now? The Holding Map is a free place to start. If you came back in the last month, After the Ceremony is written for where you are.</p>
-      <p style="margin-top:22px"><a class="pill pill--ghost" href="holding-map.html">The Holding Map</a> <a class="pill pill--ghost" href="after-the-ceremony.html">After the Ceremony</a> <a class="pill pill--ghost" href="article-pharmacology-revolution.html">The field in 2026</a></p>
-    </div>
-
-    <div class="beat">
-      <div class="beat-head"><p class="eyebrow">Questions</p>
-      <h2>Answered plainly.</h2></div>
-      <details class="qa"><summary>Do I need to have had a ceremony already?</summary><p>No. Some people come weeks before, some months after. Most arrive somewhere in the middle.</p></details>
-      <details class="qa"><summary>Will you tell me what to take, or where to go?</summary><p>No. I don’t provide, encourage, or source any substance, and I don’t give dosing advice. The work is everything around it: readiness, support, and what you do afterward.</p></details>
-      <details class="qa"><summary>What if it was a hard experience?</summary><p>Then that’s where we start. Hard doesn’t mean wrong, and nothing you saw gets pathologized. If what you’re carrying needs clinical care, I’ll tell you plainly and help you find it.</p></details>
-      <details class="qa"><summary>Where are sessions, and what do they cost?</summary><p>By video, anywhere in the United States, in English or Spanish. Sixty minutes, $150. The first conversation is a free 15 minutes.</p></details>
-    </div>
-
-    <div class="switch">
+<section class="panel svc cx ask" data-tone="light"><div class="cw">
+  <div class="qs"><div><p class="ey">Questions</p><h2>Answered plainly.</h2></div><div><details class="qa"><summary>Do I need to have had a ceremony already?</summary><p>No. Some people come weeks before, some months after. Most arrive somewhere in the middle.</p></details>
+<details class="qa"><summary>Will you tell me what to take, or where to go?</summary><p>No. I don’t provide, encourage, or source any substance, and I don’t give dosing advice. The work is everything around it: readiness, support, and what you do afterward.</p></details>
+<details class="qa"><summary>What if it was a hard experience?</summary><p>Then that’s where we start. Hard doesn’t mean wrong, and nothing you saw gets pathologized. If what you’re carrying needs clinical care, I’ll tell you plainly and help you find it.</p></details>
+<details class="qa"><summary>Where are sessions, and what do they cost?</summary><p>By video, anywhere in the United States, in English or Spanish. Sixty minutes, $150. The first conversation is a free 15 minutes.</p></details></div></div>
+  <div class="switch">
       <span class="lbl">Other rooms</span>
       <a class="room" href="coaching.html"><img src="assets/motif-becoming.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy"><span><b>Coaching</b><i>life direction and transitions</i></span><em aria-hidden="true">&rarr;</em></a>
       <a class="room" href="match-checking.html"><img src="assets/motif-kinship.png" width="200" height="200" alt="" aria-hidden="true" loading="lazy"><span><b>Relationships</b><i>compatibility and couples work</i></span><em aria-hidden="true">&rarr;</em></a>
     </div>
-
-  </div></div>
-</section>
+</div></section>
 
 <section class="panel" id="begin" data-tone="light">
   <div class="night-card" data-tone="dark">
@@ -254,11 +268,15 @@
     for(var i=0;i<darks.length;i++){var r=darks[i].getBoundingClientRect();
       if(r.top<=40&&r.bottom>=40){dark=true;full=!darks[i].classList.contains('night-card');break;}}
     body.classList.toggle('dark-nav',dark);
-    body.classList.toggle('scrolled',window.scrollY>24&&(!dark||full));
+    body.classList.toggle('scrolled',window.scrollY>24&&(!dark||full||window.innerWidth<700));
   }
   var tick=false;
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;paint();});}},{passive:true});
   window.addEventListener('resize',paint); paint();
+
+  /* integration: the season fills in once */
+  var arc=document.getElementById('arc');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,ob){es.forEach(function(e){if(e.isIntersecting){arc.classList.add('on');ob.disconnect();}});},{threshold:.4}).observe(arc);}else arc.classList.add('on');
 
   /* menu */
   var burger=document.getElementById('burger'), menuEl=document.getElementById('menu');
